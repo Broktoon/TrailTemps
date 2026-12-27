@@ -608,3 +608,94 @@ hr.card-sep {
 
 /* TEMP: donation block hidden — remove this rule to re-enable Buy Me a Coffee */
 .donation-block { display: none; }
+
+/* -------------------------------------------------------
+   Giving-season appeal (js/giving.js)
+   Trail pages: .giving-banner above the header.
+   Hub page: .giving-card above .landing-footer.
+------------------------------------------------------- */
+.giving-banner {
+  margin: -20px -20px 16px;
+  padding: 10px 20px;
+  background: #2e7a2e;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.giving-banner-text {
+  margin: 0;
+  flex: 1 1 320px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.giving-banner-btn {
+  flex: 0 0 auto;
+  background: #fff;
+  color: #2e7a2e;
+  padding: 0 14px;
+  min-height: 44px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+.giving-banner-btn:hover { background: #eef6ee; }
+.giving-banner-close {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+@media (max-width: 600px) {
+  .giving-banner { position: relative; padding-right: 52px; }
+  .giving-banner-close { position: absolute; top: 4px; right: 4px; }
+}
+
+.giving-card {
+  margin: 28px 0 8px;
+  padding: 18px;
+  border: 1px solid #cfe0cf;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(46,122,46,0.10);
+}
+.giving-card-title {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  color: #1f5a1f;
+}
+.giving-card-text {
+  margin: 0 0 14px;
+  color: #333;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.giving-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+}
+.giving-chip {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #d8e7d7;
+  border-radius: 6px;
+  background: #f4f9f3;
+  color: #1f6b1f;
+  text-decoration: none;
+}
+.giving-chip:hover { background: #e8f2e7; }
+.giving-chip-trail { font-weight: 700; font-size: 0.92rem; }
+.giving-chip-org { font-size: 0.8rem; color: #444; }
