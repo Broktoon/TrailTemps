@@ -98,7 +98,9 @@ node trails/continental-divide-trail/tools/generate-normals-cdt.js
 
 There are no tests, no linter, and no build step.
 
-**Open-Meteo Professional API** — NCT, PHT, and CDT `generate-normals-*.js` scripts use the Professional subscription endpoint (`customer-archive-api.open-meteo.com/v1/archive`) with `apikey=TTyLPYLitRdmWqlF` and a 2-second throttle. Other trails' normals scripts still use the standard endpoint with 15-second throttle. Do not change NCT/PHT/CDT back to the standard endpoint.
+**Open-Meteo Professional API** — NCT, PHT, and CDT `generate-normals-*.js` scripts use the Professional subscription endpoint (`customer-archive-api.open-meteo.com/v1/archive`) with a 2-second throttle. Other trails' normals scripts still use the standard endpoint with 15-second throttle. Do not change NCT/PHT/CDT back to the standard endpoint.
+
+**API keys — never write one in a tracked file.** This repo is public and the whole of it is served by GitHub Pages. The Open-Meteo key was published here from 2026-04 to 2026-12 and must not be used again. The key lives in `.env` at the repo root (git-ignored) as `OPEN_METEO_API_KEY=...`; scripts get it only through `tools/open-meteo-key.js`, which refuses the old one. `.githooks/pre-commit` blocks a commit containing the key or anything shaped like one. Each new clone has to turn it on: `git config core.hooksPath .githooks`.
 
 ---
 
@@ -1428,7 +1430,7 @@ Both the app.js overrides and their matching bootstrap equivalents (`PHT_SECTION
 Located in `trails/potomac-heritage-trail/tools/`:
 
 - **`build-points-pht.js`** — Fetches NPS FTDS ArcGIS features (614 features), classifies by REGION/MAPLABEL, assigns unclassified DC features spatially, stitches chains with greedy nearest-endpoint algorithm (per-call `maxGap` parameter: `DC_MAX_GAP_MI = 0.02` for DC chains to prevent straight-line artifacts, `MAX_MERGE_GAP_MI = 1.0` for others), interpolates at 0.1-mile intervals, writes `points.json`, `trail.geojson`, `pht_meta.json`. DC River Trail seeds: Anacostia Riverwalk Trail, Half St SW, V St SW, 2nd St SW, P St SW, Waterfront Park, Maine Ave SW, L'Enfant Prom SW, Francis Case Memorial Bridge, Buckeye Dr SW Sidewalk, Potomac River Trail.
-- **`generate-normals-pht.js`** — Selects target points at ~5-mile intervals per (section_id, alt_id) group; fetches ERA5-Land normals; resume-safe; 2-second throttle (Open-Meteo Professional — `customer-archive-api.open-meteo.com`, `apikey=TTyLPYLitRdmWqlF`); `{ meta, points }` output with `hi_app`/`lo_app` keys.
+- **`generate-normals-pht.js`** — Selects target points at ~5-mile intervals per (section_id, alt_id) group; fetches ERA5-Land normals; resume-safe; 2-second throttle (Open-Meteo Professional — `customer-archive-api.open-meteo.com`); `{ meta, points }` output with `hi_app`/`lo_app` keys.
 
 ---
 

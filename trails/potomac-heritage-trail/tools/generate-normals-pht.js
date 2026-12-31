@@ -44,7 +44,7 @@ const MAX_PTS  = maxArg >= 0 ? parseInt(process.argv[maxArg + 1], 10) : null;
 
 // ── API ───────────────────────────────────────────────────────────────────────
 const API_BASE  = 'https://customer-archive-api.open-meteo.com/v1/archive';
-const API_KEY   = 'TTyLPYLitRdmWqlF';
+const openMeteoKey = require('../../../tools/open-meteo-key.js');
 const DAILY_VARS = [
   'temperature_2m_max',
   'temperature_2m_min',
@@ -132,7 +132,7 @@ async function fetchDailyData(lat, lon) {
   url.searchParams.set('temperature_unit', TEMP_UNIT);
   url.searchParams.set('windspeed_unit',   WIND_UNIT);
   url.searchParams.set('timezone',         TIMEZONE);
-  url.searchParams.set('apikey',           API_KEY);
+  url.searchParams.set('apikey',           openMeteoKey());
 
   const resp = await fetch(url.toString());
   if (!resp.ok) {

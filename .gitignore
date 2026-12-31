@@ -4,6 +4,7 @@ Thumbs.db
 *.log
 .vscode/
 .env
+.env.*
 trails/continental-divide-trail/data/trail_hires.geojson
 
 # Pre-rebuild NET data — kept locally, not served. The originals are also in

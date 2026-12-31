@@ -1,0 +1,34 @@
+#!/bin/sh
+# Blocks a commit that would publish an API key. This repository is public.
+# Turned on per clone with:  git config core.hooksPath .githooks
+
+fail() {
+  echo "COMMIT BLOCKED: $1" >&2
+  echo "Keys belong in .env, which git ignores. See CLAUDE.md, \"API keys\"." >&2
+  exit 1
+}
+
+if git diff --cached --name-only --diff-filter=d | grep -Eq '(^|/)\.env(\.|$)'; then
+  fail ".env must never be committed."
+fi
+
+added=$(mktemp) || exit 1
+trap 'rm -f "$added"' EXIT
+git diff --cached -U0 --no-color --no-ext-diff | grep '^+' | grep -v '^+++ ' > "$added"
+
+# The key in use, wherever and however it is written.
+root=$(git rev-parse --show-toplevel)
+if [ -f "$root/.env" ]; then
+  key=$(sed -n 's/^[[:space:]]*OPEN_METEO_API_KEY[[:space:]]*=[[:space:]]*//p' "$root/.env" | tr -d "\"' \r" | head -n 1)
+  if [ -n "$key" ] && grep -Fq -e "$key" "$added"; then
+    fail "it contains the Open-Meteo key from .env."
+  fi
+fi
+
+# Anything shaped like a key: apikey=XXXX in a URL or .env line, or a quoted
+# value given to something named api key. A variable or function call is fine.
+if grep -Eiq -e "api[_-]?key=[A-Za-z0-9_-]{12,}" \
+  -e "api[_-]?key[\"']?[[:space:]]*[:=,][[:space:]]*[\"'`][A-Za-z0-9_-]{12,}[\"'`]" "$added"; then
+  fail "it contains what looks like an API key."
+fi
+exit 0
