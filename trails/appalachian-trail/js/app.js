@@ -74,9 +74,9 @@ const HIST_TTL_MS     = 24 * 60 * 60 * 1000;       // 24 hours
 const AT_TTL_MS       = 30 * 24 * 60 * 60 * 1000;  // 30 days
 const NORMALS_TTL_MS  = 30 * 24 * 60 * 60 * 1000;  // 30 days
 // Bump this whenever you rebuild or change historical_weather.json format/content
-const NORMALS_CACHE_VERSION = "v3";
+const NORMALS_CACHE_VERSION = "v4"; // v4: re-keyed to the 2026-12 ANST-centerline axis
 
-const HF_MILE = 1012;          // Harpers Ferry, WV approximate NOBO mile
+const HF_MILE = 1022;          // Harpers Ferry, WV (nearest point to ATC HQ) on the 2026-12 axis
 const FLIP_FLOP_TRAVEL_DAYS = 2;
 
 let allPoints = [];
@@ -635,8 +635,9 @@ const STATE_ORDER = [
 
 const STATE_NAME = {
   GA: "Georgia",
-  // The AT crosses the NC/TN line ~200 times over ~200 miles, so points there
-  // are labelled with a combined code rather than a near-arbitrary NC or TN.
+  // From Doe Knob to Doll Flats (~226mi) the AT weaves across the NC/TN line
+  // over 800 times, so that stretch is one combined region rather than a
+  // near-arbitrary NC or TN. NC and TN alone are the stretches either side.
   "NC-TN": "North Carolina / Tennessee",
   NC: "North Carolina",
   TN: "Tennessee",
@@ -668,17 +669,13 @@ function buildPointsByState() {
   }
 }
 
-// TEMPORARY: ranges are taken from whole-mile points only, which reproduces
-// the ranges this page showed when points.json was 1mi apart. At 0.1mi the
-// points catch brief border touches (New York at 1358 and 1366, New Jersey at
-// 1299.4, West Virginia at 648.4), which would widen the ranges. Replace once
-// AT state assignment is reviewed (border weave absorbed into one state, as
-// the NCT build does).
+// Each state is one contiguous run of the axis: the rebuild assigns border
+// weaves to a single state (or to the combined NC-TN region), so no point
+// sits in a brief excursion that would widen a range.
 function getStateMileRange(state) {
   const arr = pointsByState.get(state) || [];
   if (arr.length === 0) return null;
-  const miles = arr.map(p => getPointMile(p))
-    .filter(m => Number.isFinite(m) && Math.abs(m - Math.round(m)) < 1e-6);
+  const miles = arr.map(p => getPointMile(p)).filter(Number.isFinite);
   if (miles.length === 0) return null;
   return { min: Math.min(...miles), max: Math.max(...miles) };
 }
@@ -691,11 +688,11 @@ function renderStateOptions() {
 
   const statesInData = Array.from(pointsByState.keys());
 
-  statesInData.sort((a, b) => {
-    const ia = STATE_ORDER.indexOf(a);
-    const ib = STATE_ORDER.indexOf(b);
-    return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
-  });
+  // Trail order, by where each state's range starts. STATE_ORDER has no
+  // combined "NC-TN" entry, so sorting by it put North Carolina / Tennessee
+  // at the bottom of the list.
+  const startMile = st => getStateMileRange(st)?.min ?? Infinity;
+  statesInData.sort((a, b) => startMile(a) - startMile(b));
 
   for (const st of statesInData) {
     const range = getStateMileRange(st);
@@ -1261,8 +1258,8 @@ async function runWeather() {
     setWeatherStatus(`Mile ${mileNum} is outside ${STATE_NAME[state] || state}'s range (Miles ${Math.round(range.min)}–${Math.round(range.max)}).`);
     return;
   }
-  if (!range && (mileNum < 0 || mileNum > 2190)) {
-    setWeatherStatus("Please enter a northbound mile between 0 and 2190.");
+  if (!range && (mileNum < trailMinMiles || mileNum > trailMaxMiles)) {
+    setWeatherStatus(`Please enter a northbound mile between ${fmtMile(trailMinMiles)} and ${fmtMile(trailMaxMiles)}.`);
     return;
   }
 

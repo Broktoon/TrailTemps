@@ -1,299 +1,194 @@
 {
   "trail": {
     "name": "Appalachian National Scenic Trail",
-    "total_miles": 2190,
+    "total_miles": 2162.12,
     "point_spacing_miles": 0.1,
-    "source": "Extracted from the existing points.json by scripts/build-meta-from-points.js. Geometry untouched; this file records the tables that were previously copied onto every point.",
-    "built": "2026-11-04"
+    "termini": {
+      "south": "Springer Mountain, GA",
+      "north": "Katahdin (Baxter Peak), ME"
+    },
+    "source": {
+      "geometry": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/ArcGIS/rest/services/ANST_Centerline/FeatureServer/0",
+      "states": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/0",
+      "elevation": "USGS 3DEP, 3DEPElevation ImageServer getSamples (bilinear)",
+      "axis": "measured along the official centerline; never scaled to the published total",
+      "official_miles": 2197.9,
+      "fetched": "2026-12-29",
+      "newest_feature_edit": "2026-12-02"
+    },
+    "built": "2026-12-29",
+    "notes": {
+      "sections": "No sections. section_id and section_name are held open as null; sec_mile is region-local.",
+      "regions": "Regions are the state drop-down entries and tile the axis in trail order. A point's state field is its region id.",
+      "nc_tn": "NC-TN runs from the first to the last NC/TN border crossing (Doe Knob to Doll Flats).",
+      "va_wv": "The Peters Mountain border run is VA; the Bluemont to Harpers Ferry border run is WV (user decision 2026-12-29).",
+      "absorbed": "One-state excursions shorter than 3mi take the state the trail is already in: NY 1341.9-1342.8 -> NJ; NY 1452.1-1454 -> CT.",
+      "official_length": "Measured 2162.12mi against ATC's 2197.9mi. GPS centerlines smooth small-scale tread wiggle, so a measured line runs short; the axis is not stretched to close the gap."
+    }
   },
   "regions": [
     {
       "id": "GA",
       "name": "Georgia",
       "state": "GA",
-      "route_id": "main-spine",
+      "route_id": "main",
       "mile_start": 0,
-      "mile_end": 76.2,
-      "miles": 76.2,
-      "sections": 1
+      "mile_end": 77.2,
+      "miles": 77.2,
+      "sections": 0
+    },
+    {
+      "id": "NC",
+      "name": "North Carolina",
+      "state": "NC",
+      "route_id": "main",
+      "mile_start": 77.3,
+      "mile_end": 173.8,
+      "miles": 96.5,
+      "sections": 0
     },
     {
       "id": "NC-TN",
       "name": "North Carolina / Tennessee",
       "state": "NC-TN",
-      "route_id": "main-spine",
-      "mile_start": 76.3,
-      "mile_end": 457.5,
-      "miles": 381.2,
-      "sections": 4
+      "route_id": "main",
+      "mile_start": 173.9,
+      "mile_end": 399.7,
+      "miles": 225.8,
+      "sections": 0
+    },
+    {
+      "id": "TN",
+      "name": "Tennessee",
+      "state": "TN",
+      "route_id": "main",
+      "mile_start": 399.8,
+      "mile_end": 464.9,
+      "miles": 65.1,
+      "sections": 0
     },
     {
       "id": "VA",
       "name": "Virginia",
       "state": "VA",
-      "route_id": "main-spine",
-      "mile_start": 457.6,
-      "mile_end": 1024.7,
-      "miles": 567.1,
-      "sections": 3
+      "route_id": "main",
+      "mile_start": 465,
+      "mile_end": 1004.6,
+      "miles": 539.6,
+      "sections": 0
     },
     {
       "id": "WV",
       "name": "West Virginia",
       "state": "WV",
-      "route_id": "main-spine",
-      "mile_start": 648.4,
-      "mile_end": 1035.7,
-      "miles": 387.3,
+      "route_id": "main",
+      "mile_start": 1004.7,
+      "mile_end": 1022.6,
+      "miles": 17.9,
       "sections": 0
     },
     {
       "id": "MD",
       "name": "Maryland",
       "state": "MD",
-      "route_id": "main-spine",
-      "mile_start": 1019.4,
-      "mile_end": 1076,
-      "miles": 56.6,
+      "route_id": "main",
+      "mile_start": 1022.7,
+      "mile_end": 1062.9,
+      "miles": 40.2,
       "sections": 0
     },
     {
       "id": "PA",
       "name": "Pennsylvania",
       "state": "PA",
-      "route_id": "main-spine",
-      "mile_start": 1059.2,
-      "mile_end": 1315.8,
-      "miles": 256.6,
-      "sections": 1
+      "route_id": "main",
+      "mile_start": 1063,
+      "mile_end": 1290.8,
+      "miles": 227.8,
+      "sections": 0
     },
     {
       "id": "NJ",
       "name": "New Jersey",
       "state": "NJ",
-      "route_id": "main-spine",
-      "mile_start": 1299.4,
-      "mile_end": 1386.1,
-      "miles": 86.7,
+      "route_id": "main",
+      "mile_start": 1290.9,
+      "mile_end": 1360.3,
+      "miles": 69.4,
       "sections": 0
     },
     {
       "id": "NY",
       "name": "New York",
       "state": "NY",
-      "route_id": "main-spine",
-      "mile_start": 1357.9,
-      "mile_end": 1485,
-      "miles": 127.1,
-      "sections": 1
+      "route_id": "main",
+      "mile_start": 1360.4,
+      "mile_end": 1446.7,
+      "miles": 86.3,
+      "sections": 0
     },
     {
       "id": "CT",
       "name": "Connecticut",
       "state": "CT",
-      "route_id": "main-spine",
-      "mile_start": 1467.9,
-      "mile_end": 1525.8,
-      "miles": 57.9,
+      "route_id": "main",
+      "mile_start": 1446.8,
+      "mile_end": 1496.6,
+      "miles": 49.8,
       "sections": 0
     },
     {
       "id": "MA",
       "name": "Massachusetts",
       "state": "MA",
-      "route_id": "main-spine",
-      "mile_start": 1518.1,
-      "mile_end": 1615.7,
-      "miles": 97.6,
+      "route_id": "main",
+      "mile_start": 1496.7,
+      "mile_end": 1584.4,
+      "miles": 87.7,
       "sections": 0
     },
     {
       "id": "VT",
       "name": "Vermont",
       "state": "VT",
-      "route_id": "main-spine",
-      "mile_start": 1600,
-      "mile_end": 1766,
-      "miles": 166,
-      "sections": 1
+      "route_id": "main",
+      "mile_start": 1584.5,
+      "mile_end": 1734.5,
+      "miles": 150,
+      "sections": 0
     },
     {
       "id": "NH",
       "name": "New Hampshire",
       "state": "NH",
-      "route_id": "main-spine",
-      "mile_start": 1758.5,
-      "mile_end": 1916.2,
-      "miles": 157.7,
-      "sections": 2
+      "route_id": "main",
+      "mile_start": 1734.6,
+      "mile_end": 1890.3,
+      "miles": 155.7,
+      "sections": 0
     },
     {
       "id": "ME",
       "name": "Maine",
       "state": "ME",
-      "route_id": "main-spine",
-      "mile_start": 1909.2,
-      "mile_end": 2190,
-      "miles": 280.8,
-      "sections": 3
+      "route_id": "main",
+      "mile_start": 1890.4,
+      "mile_end": 2162.12,
+      "miles": 271.72,
+      "sections": 0
     }
   ],
-  "sections": [
-    {
-      "id": "georgia-springer-to-bly-gap",
-      "name": "Georgia: Springer to Bly Gap",
-      "region_id": "GA",
-      "route_id": "main-spine",
-      "mile_start": 0,
-      "mile_end": 79.9,
-      "miles": 79.9
-    },
-    {
-      "id": "southern-appalachians-nc-tn-nantahala-smokies-approach",
-      "name": "Southern Appalachians (NC/TN): Nantahala & Smokies approach",
-      "region_id": "NC-TN",
-      "route_id": "main-spine",
-      "mile_start": 80,
-      "mile_end": 169.9,
-      "miles": 89.9
-    },
-    {
-      "id": "great-smoky-mountains",
-      "name": "Great Smoky Mountains",
-      "region_id": "NC-TN",
-      "route_id": "main-spine",
-      "mile_start": 170,
-      "mile_end": 239.9,
-      "miles": 69.9
-    },
-    {
-      "id": "highlands-balds-tn-nc-roan-unaka-iron-mtn",
-      "name": "Highlands & Balds (TN/NC): Roan / Unaka / Iron Mtn",
-      "region_id": "NC-TN",
-      "route_id": "main-spine",
-      "mile_start": 240,
-      "mile_end": 419.9,
-      "miles": 179.9
-    },
-    {
-      "id": "virginia-highlands-damascus-to-grayson-mt-rogers",
-      "name": "Virginia Highlands: Damascus to Grayson / Mt Rogers",
-      "region_id": "NC-TN",
-      "route_id": "main-spine",
-      "mile_start": 420,
-      "mile_end": 559.9,
-      "miles": 139.9
-    },
-    {
-      "id": "virginia-triple-crown-blue-ridge",
-      "name": "Virginia: Triple Crown & Blue Ridge",
-      "region_id": "VA",
-      "route_id": "main-spine",
-      "mile_start": 560,
-      "mile_end": 839.9,
-      "miles": 279.9
-    },
-    {
-      "id": "shenandoah-national-park-vicinity",
-      "name": "Shenandoah National Park vicinity",
-      "region_id": "VA",
-      "route_id": "main-spine",
-      "mile_start": 840,
-      "mile_end": 949.9,
-      "miles": 109.9
-    },
-    {
-      "id": "mid-atlantic-wv-md-pa-harpers-ferry-to-rocksylvania",
-      "name": "Mid-Atlantic: WV/MD/PA (Harpers Ferry to Rocksylvania)",
-      "region_id": "VA",
-      "route_id": "main-spine",
-      "mile_start": 950,
-      "mile_end": 1299.9,
-      "miles": 349.9
-    },
-    {
-      "id": "new-jersey-new-york-ridges",
-      "name": "New Jersey & New York Ridges",
-      "region_id": "PA",
-      "route_id": "main-spine",
-      "mile_start": 1300,
-      "mile_end": 1459.9,
-      "miles": 159.9
-    },
-    {
-      "id": "connecticut-berkshires-ct-ma",
-      "name": "Connecticut & Berkshires (CT/MA)",
-      "region_id": "NY",
-      "route_id": "main-spine",
-      "mile_start": 1460,
-      "mile_end": 1609.9,
-      "miles": 149.9
-    },
-    {
-      "id": "vermont-green-mountains",
-      "name": "Vermont Green Mountains",
-      "region_id": "VT",
-      "route_id": "main-spine",
-      "mile_start": 1610,
-      "mile_end": 1759.9,
-      "miles": 149.9
-    },
-    {
-      "id": "new-hampshire-whites-moosilauke-to-gorham",
-      "name": "New Hampshire: Whites (Moosilauke to Gorham)",
-      "region_id": "NH",
-      "route_id": "main-spine",
-      "mile_start": 1760,
-      "mile_end": 1889.9,
-      "miles": 129.9
-    },
-    {
-      "id": "mahoosucs-nh-me-border",
-      "name": "Mahoosucs (NH/ME border)",
-      "region_id": "NH",
-      "route_id": "main-spine",
-      "mile_start": 1890,
-      "mile_end": 1929.9,
-      "miles": 39.9
-    },
-    {
-      "id": "maine-western-mountains-lakes",
-      "name": "Maine: Western Mountains & Lakes",
-      "region_id": "ME",
-      "route_id": "main-spine",
-      "mile_start": 1930,
-      "mile_end": 2089.9,
-      "miles": 159.9
-    },
-    {
-      "id": "hundred-mile-wilderness",
-      "name": "Hundred-Mile Wilderness",
-      "region_id": "ME",
-      "route_id": "main-spine",
-      "mile_start": 2090,
-      "mile_end": 2189.9,
-      "miles": 99.9
-    },
-    {
-      "id": "baxter-state-park-katahdin",
-      "name": "Baxter State Park & Katahdin",
-      "region_id": "ME",
-      "route_id": "main-spine",
-      "mile_start": 2190,
-      "mile_end": 2190,
-      "miles": 0
-    }
-  ],
+  "sections": [],
   "routes": [
     {
-      "id": "main-spine",
+      "id": "main",
       "name": null,
       "kind": "spine",
       "alt_of": null,
       "junction_mile": null,
       "junction_sec_mile": null,
       "hikeable": true,
-      "miles": 2190
+      "miles": 2162.12
     }
   ],
   "hydrate": {
@@ -302,12 +197,9 @@
       "token_by": "route",
       "from": "mile",
       "scale": 1000,
-      "width": 7,
-      "tokens": {
-        "main-spine": "main"
-      }
+      "width": 7
     },
-    "sec_mile_from": "section",
+    "sec_mile_from": "region",
     "sec_mile_decimals": 1,
     "region_from": "state",
     "emit": {
@@ -317,5 +209,7 @@
       "junction_sec_mile": false
     }
   },
-  "notes": {}
+  "notes": {
+    "schema": "points.json carries only lat, lon, mile, route_id, trail_elev and state. id, sec_mile, region_id and region_name are rebuilt at load by hydrate-points.js from the tables in this file. Written directly by scripts/build-at-data.js."
+  }
 }

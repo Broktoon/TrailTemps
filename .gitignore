@@ -49,3 +49,10 @@ trails/potomac-heritage-trail/data/points_backup.json
 trails/potomac-heritage-trail/data/trail_backup.geojson
 trails/potomac-heritage-trail/data/pht_meta_backup.json
 trails/potomac-heritage-trail/data/historical_weather_backup.json
+# pre-rebuild AT data (2026-12 ANST centerline rebuild); the originals are also
+# in git history. migrate-at-canonical.js reads historical_weather_backup.json
+# as its input, so keep it locally.
+trails/appalachian-trail/data/points_backup.json
+trails/appalachian-trail/data/trail_backup.geojson
+trails/appalachian-trail/data/at_meta_backup.json
+trails/appalachian-trail/data/historical_weather_backup.json

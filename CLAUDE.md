@@ -118,14 +118,22 @@ trails/
     index.html
     js/app.js                       ← Single-file client app
     data/
-      points.json                   ← 439 points at 5-mile intervals
+      points.json                   ← 21,623 points at 0.1mi (miles 0–2,162.12), copied from
+                                       SectionsHiked's build-at-data.js (NPS/ATC official centerline,
+                                       2026-12). Mile axis is measured, not stretched to ATC's 2,197.9
+      at_meta.json                  ← 15 regions = the state selector: 14 states + "NC-TN" (Doe Knob
+                                       to Doll Flats, 174–400). Peters Mtn is VA; Bluemont to Harpers
+                                       Ferry is WV. No sections. A point's `state` is its region id
       points_10mi_backup.json       ← backup of old 220-point file
-      historical_weather.json       ← ~28 MB; 7 arrays × 439 points × 365 values
-      trail.geojson
+      historical_weather.json       ← ~28 MB; 7 arrays × 437 records × 365 values, re-keyed
+                                       2026-12 to the new axis by each record's own lat/lon
+      weather_id_remap.json         ← audit of that re-key (tools/migrate-at-canonical.js)
+      trail.geojson                 ← same file as SectionsHiked's (1.44MB, 5m simplification)
       archive/                      ← PRESERVE — do not delete
     tools/
-      build-points-at.js            ← rebuild points.json from trail.geojson geometry
-      generate-normals-at.js        ← fetch ERA5-Land normals for all 439 points
+      migrate-at-canonical.js       ← re-keys historical_weather.json after a points.json rebuild
+      build-points-at.js            ← OUTDATED: would overwrite the rebuilt points.json; do not run
+      generate-normals-at.js        ← fetch ERA5-Land normals (sampling points predate the rebuild)
   florida-trail/
     index.html
     js/app.js
@@ -282,6 +290,91 @@ Every trail `index.html` includes these two script tags (plus `window.TRAIL_SLUG
 ### localStorage / HTTP Caching
 
 Large `historical_weather.json` files (AT ~28 MB, and similarly large FT/NET files) exceed the localStorage quota and will throw `QuotaExceededError` if caching is attempted. For these trails, `loadPrecomputedNormals()` does **not** cache normals in localStorage — the browser's HTTP cache handles reuse instead. Only forecast and historical API responses (which are small and per-point) use localStorage.
+
+---
+
+## Canonical Trail Data Schema
+
+TrailTemps and SectionsHiked keep this schema deliberately **similar**, and this
+section is complete on its own — nothing here requires reading the other repo.
+
+**Where the independence line sits:** served data files and executing code are
+independent — this project owns its own `points.json`, `trail.geojson`,
+`*_meta.json` and per-trail `app.js`, and never loads SectionsHiked's. **Build-time
+tooling may be shared** — several trails' geometry is produced by SectionsHiked's
+`scripts/build-*-data.js` and copied here, which is fine.
+
+Schema changes are generally prototyped on SectionsHiked first and then ported here
+as a separate pass; when that happens, update this section too rather than pointing
+at the other repo.
+
+### `points.json` record
+
+```
+required:  id, lat, lon, mile, region_id, region_name,
+           section_id, section_name, sec_mile, route_id
+optional:  state, trail_elev, legacy_id, alt_of, route_type,
+           route_kind, junction_mile
+```
+
+`mile` is cumulative along the whole trail; `sec_mile` restarts at ~0 in every
+section, **including alternate sections**. Never put a cumulative value in
+`sec_mile` — that bug shipped once on the IAT.
+
+### `route_kind` — spine / alternate / side
+
+Added 2026-10-15. The test is **substitution, not topology**:
+
+- **`spine`** — the through-route.
+- **`alternate`** — may be walked *instead of* part of the spine, **including an
+  alternate start or finish**. CDT's four OSM/official alternates, IAT's Baraboo,
+  **NET's Middletown**, **FT's Blackwater and both corridor groups**.
+- **`side`** — *additional to* the spine, never a substitute; hiking it replaces no
+  spine mileage. PHT's Virginia network, Mount Vernon Trail, the ECD loop.
+
+"Leaves and rejoins the spine" is the **wrong** definition of `alternate` — an
+alternate terminus never rejoins. Despite "spur" in their names, NET's Middletown
+and FT's Blackwater are alternates. There is deliberately no separate `spur`
+kind; a junction on the spine is a property (`junction_mile`), not a category.
+
+### `route_id` vs `route_type` — two different roadwalks
+
+- `route_id: "roadwalk"` → **not hikeable**; rendered for continuity only, no
+  mileage, no `points.json` entries. Natchez's parkway, NET's Connecticut River
+  crossing, PNT's Puget Sound ferry.
+- `route_type: "roadwalk"` → **hikeable and counted**, styled dashed. IAT's
+  connecting routes, Florida's roadwalks, NCT (~31%), PNT (~38%).
+
+### File formatting
+
+| file | format | why |
+|---|---|---|
+| `points.json` | **minified** | read only by code; on a finely-spaced trail the 2-space indent costs over a megabyte |
+| `trail.geojson` | **minified** | same, and already universal |
+| `*_meta.json` | **pretty-printed** | small, and people do read it — region lists, mile ranges, notes |
+
+`JSON.stringify(x)` versus `JSON.stringify(x, null, 2)`; nothing more than that.
+Normalise a file when its trail is next rebuilt, not in a churn-only pass.
+
+### TrailTemps migration status
+
+On the canonical schema: AT, AZT, Natchez, IAT, NET, PCT, CDT, NCT, PNT.
+**Legacy: Florida and Potomac Heritage.**
+
+**`route_kind` is not yet populated on any TrailTemps trail.** It is being
+introduced on SectionsHiked's PHT rebuild first. A TrailTemps pass is needed in
+the near future — existing `route_id`/`alt_of` tagging stays valid until then.
+
+Two cautions when that pass happens, both learned the hard way:
+
+- **There is no shared module here** — every trail's own `app.js` reads point
+  fields directly, so any schema change must be checked per trail. Florida's is
+  the most coupled of all (61 direct `axis_mile` references); PHT's reads
+  `on_spine`, `section_mile`, `alt_id` and a hardcoded `552.96`.
+- **`historical_weather.json` joins normals by point `id`.** Re-cut the points and
+  that join silently breaks, or worse lands a normals record on the wrong part of
+  the trail. Re-key each record to the point nearest its own lat/lon, write a
+  `weather_id_remap.json` audit file, and keep `historical_weather_backup.json`.
 
 ---
 
