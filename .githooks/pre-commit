@@ -28,7 +28,7 @@ fi
 # Anything shaped like a key: apikey=XXXX in a URL or .env line, or a quoted
 # value given to something named api key. A variable or function call is fine.
 if grep -Eiq -e "api[_-]?key=[A-Za-z0-9_-]{12,}" \
-  -e "api[_-]?key[\"']?[[:space:]]*[:=,][[:space:]]*[\"'`][A-Za-z0-9_-]{12,}[\"'`]" "$added"; then
+  -e "api[_-]?key[\"']?[[:space:]]*[:=,][[:space:]]*[\"'\`][A-Za-z0-9_-]{12,}[\"'\`]" "$added"; then
   fail "it contains what looks like an API key."
 fi
 exit 0
