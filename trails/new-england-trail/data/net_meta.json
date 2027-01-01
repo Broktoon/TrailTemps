@@ -27,7 +27,7 @@
       "mile_type": "spine",
       "mile_start": 0,
       "mile_end": 109.7,
-      "route_id": "main-spine",
+      "route_id": "main",
       "region_id": "ct"
     },
     {
@@ -36,7 +36,7 @@
       "mile_type": "spine",
       "mile_start": 109.7,
       "mile_end": 206.81,
-      "route_id": "main-spine",
+      "route_id": "main",
       "region_id": "ma"
     },
     {
@@ -110,7 +110,7 @@
       "id": "ct",
       "name": "Connecticut",
       "state": "CT",
-      "route_id": "main-spine",
+      "route_id": "main",
       "mile_start": 0,
       "mile_end": 109.6,
       "miles": 109.6,
@@ -120,7 +120,7 @@
       "id": "ma",
       "name": "Massachusetts",
       "state": "MA",
-      "route_id": "main-spine",
+      "route_id": "main",
       "mile_start": 109.7,
       "mile_end": 206.8,
       "miles": 97.1,
@@ -129,7 +129,7 @@
   ],
   "routes": [
     {
-      "id": "main-spine",
+      "id": "main",
       "name": null,
       "kind": "spine",
       "alt_of": null,
@@ -142,7 +142,7 @@
       "id": "middletown-spur",
       "name": null,
       "kind": "alternate",
-      "alt_of": "main-spine",
+      "alt_of": "main",
       "junction_mile": null,
       "junction_sec_mile": null,
       "hikeable": true,
@@ -161,7 +161,6 @@
       "scale": 1000,
       "width": 7,
       "tokens": {
-        "main-spine": "main",
         "middletown-spur": "spur"
       }
     },

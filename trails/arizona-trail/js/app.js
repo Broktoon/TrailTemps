@@ -9,7 +9,7 @@
            - Heat index advisory when apparent high ≥ 100 °F
            - Wind chill advisory when apparent low ≤ 20 °F
    Tool B: Weather planner
-           - Region → Passage → Spine Mile → Date
+           - Region → Passage → Passage Mile → Date
            - Open-Meteo forecast (5-day) + current conditions
            - 7-year planning average high/low
            - Apparent temperature (Steadman: heat index + wind chill)
@@ -98,19 +98,13 @@ const FORECAST_TTL_MS       = 30 * 60 * 1000;           // 30 min
 const HIST_TTL_MS           = 24 * 60 * 60 * 1000;      // 24 hr
 const TRAIL_TTL_MS          = 30 * 24 * 60 * 60 * 1000; // 30 days
 const NORMALS_TTL_MS        = 30 * 24 * 60 * 60 * 1000; // 30 days
-const NORMALS_CACHE_VERSION = "v1";
+const NORMALS_CACHE_VERSION = "v2";
 
 // Elevation correction constants
 const ELEV_THRESHOLD_FT     = 300;   // minimum diff (ft) to trigger a correction
 const ELEV_HIGH_ADJ_PER_KFT = 3.5;  // °F added to apparent high per 1000 ft diff
 const ELEV_LOW_ADJ_PER_KFT  = 2.0;  // °F subtracted from apparent low per 1000 ft above grid
 
-// AZT spine constants
-const AZT_SPINE_MIN  = 0.0;
-const AZT_SPINE_MAX  = 882.5;
-// Flagstaff alt: branches mid-P31 at Fisher Point (spine mile ~568.3), rejoins at P34 start
-const AZT_FLAGSTAFF_BRANCH  = 568.3;
-const AZT_FLAGSTAFF_REJOIN  = 596.3;
 
 /* ============================================================
    4. MODULE-LEVEL STATE
@@ -118,15 +112,14 @@ const AZT_FLAGSTAFF_REJOIN  = 596.3;
 
 // Points
 let allPoints        = [];
-let pointsByMile     = new Map(); // nearest-integer mile → Point (main spine)
-let pointsSorted     = [];        // [Point] sorted by mile
+let pointsByRoute    = new Map(); // route_id → [Point] sorted by that route's own miles
 
 // AZT meta (loaded from azt_meta.json)
 let aztMeta = null;
 
 // Precomputed normals
 let normalsByPointId  = new Map(); // point.id → { hi, lo, app_hi, app_lo, rh_hi, rh_lo, ws }
-let normalsByMile     = [];        // [{ id, mile }] sorted — nearest-neighbour fallback
+let normalsByRoute    = new Map(); // route_id → [{ id, mile }] sorted — nearest-neighbour fallback
 let normalsMeta       = null;
 
 // Leaflet — Weather map
@@ -224,23 +217,27 @@ function getSelectedAlts() {
 }
 
 /**
- * Calculate total trail miles given direction + alt selections.
- * Base total is the main-route distance (882.5 mi).
- * Each alternate group contributes a delta vs. the main segment it replaces.
+ * The stretches walked, south to north: the main route, leaving it for each
+ * alternate chosen. An alternate's miles are its own, from 0.
  */
-function calcTotalMiles(directionId, selectedAlts) {
-  // Alt group definitions: delta_miles is the change vs. the main route segment
-  const ALT_GROUPS = (aztMeta?.alt_groups?.length ? aztMeta.alt_groups : null) || [
-    { id: "pusch",     main_passage: "p11",  alt_passage: "p11e", delta_miles: -1.4  },
-    { id: "flagstaff", main_passage: "p32",  alt_passage: "p33",  delta_miles: -12.6 },
-  ];
-
-  let total = AZT_SPINE_MAX; // 882.5 mi main route
-  for (const group of ALT_GROUPS) {
-    if (selectedAlts[group.id] === group.alt_passage) {
-      total += group.delta_miles;
-    }
+function routeLegs(selectedAlts) {
+  const legs = [];
+  let from = 0;
+  const chosen = aztMeta.alt_groups
+    .filter(g => selectedAlts[g.id] === g.alt_passage)
+    .sort((a, b) => a.branch_mile - b.branch_mile);
+  for (const g of chosen) {
+    legs.push({ route: "main", from, to: g.branch_mile });
+    legs.push({ route: g.alt_passage, from: 0, to: g.alt_miles });
+    from = g.rejoin_mile;
   }
+  legs.push({ route: "main", from, to: aztMeta.trail.spine_miles });
+  return legs;
+}
+
+/** Total trail miles for the alternates chosen. The same in both directions. */
+function calcTotalMiles(selectedAlts) {
+  const total = routeLegs(selectedAlts).reduce((sum, leg) => sum + leg.to - leg.from, 0);
   return Math.round(total * 10) / 10;
 }
 
@@ -249,25 +246,21 @@ function calcTotalMiles(directionId, selectedAlts) {
    ============================================================ */
 
 async function loadAztMeta() {
-  const key = `azt_meta_${trailSlug}_v5`;
-  const cached = cacheGet(key, TRAIL_TTL_MS);
-  let payload = cached;
-  if (!payload) {
-    const r = await fetch(META.aztMetaUrl, { cache: "no-cache" });
-    if (!r.ok) throw new Error(`azt_meta.json fetch failed (${r.status})`);
-    payload = await r.json();
-    cacheSet(key, payload);
-  }
-  aztMeta = payload;
+  // Not cached: points.json is rebuilt from this at load (hydrate-points.js),
+  // so the two must always be the same vintage.
+  const r = await fetch(META.aztMetaUrl, { cache: "no-cache" });
+  if (!r.ok) throw new Error(`azt_meta.json fetch failed (${r.status})`);
+  aztMeta = await r.json();
   console.log("[AZT] azt_meta loaded:", aztMeta.passages?.length, "passages");
 }
 
 async function loadPoints() {
   const r = await fetch(META.pointsUrl, { cache: "no-cache" });
   if (!r.ok) throw new Error(`points.json fetch failed (${r.status})`);
-  const data = await r.json();
+  if (!aztMeta?.hydrate) throw new Error("azt_meta.json must load before points.json");
+  const data = hydratePoints(await r.json(), aztMeta);
 
-  // points.json field is section_id (canonical schema); mapped back onto
+  // The field is section_id (canonical schema); mapped back onto
   // passage_id, the name the rest of this file already expects.
   allPoints = data.filter(p =>
     isFinite(Number(p.lat)) && isFinite(Number(p.lon))
@@ -280,13 +273,12 @@ async function loadPoints() {
     passage_id: p.section_id,
   }));
 
-  pointsByMile = new Map();
+  pointsByRoute = new Map();
   for (const p of allPoints) {
-    const key = Math.round(p.mile);
-    if (!pointsByMile.has(key)) pointsByMile.set(key, p);
+    if (!pointsByRoute.has(p.route_id)) pointsByRoute.set(p.route_id, []);
+    pointsByRoute.get(p.route_id).push(p);
   }
-
-  pointsSorted = [...allPoints].sort((a, b) => a.mile - b.mile);
+  for (const pts of pointsByRoute.values()) pts.sort((a, b) => a.mile - b.mile);
 
   console.log("[AZT] points loaded:", allPoints.length);
 }
@@ -318,10 +310,13 @@ async function loadPrecomputedNormals() {
     });
   }
 
-  // Build nearest-neighbour mile index
-  normalsByMile = pointsSorted
-    .filter(p => normalsByPointId.has(p.id))
-    .map(p => ({ id: p.id, mile: p.mile }));
+  // Nearest-neighbour index, one per route: an alternate's miles are its own.
+  normalsByRoute = new Map();
+  for (const [route, pts] of pointsByRoute) {
+    normalsByRoute.set(route, pts
+      .filter(p => normalsByPointId.has(p.id))
+      .map(p => ({ id: p.id, mile: p.mile })));
+  }
 
   console.log("[AZT] normals loaded:", normalsByPointId.size, "points");
 }
@@ -331,7 +326,7 @@ async function loadPrecomputedNormals() {
    ============================================================ */
 
 async function fetchTrailGeojson() {
-  const key = `trail_geojson_${trailSlug}_v1`;
+  const key = `trail_geojson_${trailSlug}_v2`;
   const cached = cacheGet(key, TRAIL_TTL_MS);
   if (cached) return cached;
   const r = await fetch(META.trailGeojsonUrl, { cache: "no-store" });
@@ -440,41 +435,20 @@ function binaryNearest(sortedArr, target, keyFn) {
   );
 }
 
-/**
- * Find the nearest point to a given spine mile, respecting alternate selections.
- * Alt passage points (p11e, p33) are keyed by passage_mile, not spine mile.
- * Falls back to main-spine nearest if no alt points exist yet.
- */
-function getNearestPoint(mile, selectedAlts = {}) {
-  const useAltFlagstaff = (selectedAlts.flagstaff || "p32") === "p33";
-  const useAltPusch     = (selectedAlts.pusch     || "p11") === "p11e";
+/** The point nearest a mile of one route. */
+function pointAt(route, mile) {
+  return binaryNearest(pointsByRoute.get(route) || [], mile, p => p.mile);
+}
 
-  // Pusch Ridge segment (P11 / P11e): spine miles ~164–183
-  const PUSCH_BRANCH = 164.0, PUSCH_REJOIN = 183.0;
-  if (mile >= PUSCH_BRANCH && mile <= PUSCH_REJOIN) {
-    const passageId = useAltPusch ? "p11e" : "p11";
-    const segPts = pointsSorted.filter(p => p.passage_id === passageId);
-    if (segPts.length) {
-      // Alt points use passage_mile; main points use spine mile
-      const keyFn = useAltPusch ? p => p.passage_mile : p => p.mile;
-      const localMile = useAltPusch ? (mile - PUSCH_BRANCH) : mile;
-      return binaryNearest(segPts, localMile, keyFn);
-    }
+/** The point a given distance from the southern end, along the legs walked. */
+function pointAlong(legs, distance) {
+  let left = distance;
+  for (const leg of legs) {
+    const len = leg.to - leg.from;
+    if (left <= len || leg === legs[legs.length - 1]) return pointAt(leg.route, leg.from + Math.min(left, len));
+    left -= len;
   }
-
-  // Flagstaff segment (P32 / P33): spine miles ~568–596
-  if (mile >= AZT_FLAGSTAFF_BRANCH && mile <= AZT_FLAGSTAFF_REJOIN) {
-    const passageId = useAltFlagstaff ? "p33" : "p32";
-    const segPts = pointsSorted.filter(p => p.passage_id === passageId);
-    if (segPts.length) {
-      const keyFn = useAltFlagstaff ? p => p.passage_mile : p => p.mile;
-      const localMile = useAltFlagstaff ? (mile - AZT_FLAGSTAFF_BRANCH) : mile;
-      return binaryNearest(segPts, localMile, keyFn);
-    }
-  }
-
-  // Default: nearest point on main spine
-  return binaryNearest(pointsSorted, mile, p => p.mile);
+  return null;
 }
 
 /* ============================================================
@@ -482,7 +456,7 @@ function getNearestPoint(mile, selectedAlts = {}) {
    ============================================================ */
 
 async function fetchForecast(point) {
-  const key = `azt_forecast:${point.id}`;
+  const key = `azt_forecast_v2:${point.id}`;
   const cached = cacheGet(key, FORECAST_TTL_MS);
   if (cached) return cached;
 
@@ -511,7 +485,7 @@ function lastSevenYearsRange() {
 }
 
 async function fetchHistorical(point, range) {
-  const key = `azt_hist:${point.id}:${range.start_date}:${range.end_date}`;
+  const key = `azt_hist_v2:${point.id}:${range.start_date}:${range.end_date}`;
   const cached = cacheGet(key, HIST_TTL_MS);
   if (cached) return cached;
 
@@ -776,15 +750,9 @@ async function runWeather() {
     return;
   }
 
-  // Convert passage-relative mile to absolute spine mile for point lookup
-  const spineMile = (passage?.mile_start ?? 0) + passageMile;
-
-  // Resolve alt selection based on chosen passage
-  const weatherAlts = {
-    flagstaff: passageId === "p33" ? "p33" : "p32",
-    pusch:     passageId === "p11e" ? "p11e" : "p11",
-  };
-  const point = getNearestPoint(spineMile, weatherAlts);
+  // An alternate has its own miles; every other passage is part of the main route.
+  const point = pointAt(passage?.alt_variant === "alt" ? passage.id : "main",
+    (passage?.mile_start ?? 0) + passageMile);
 
   if (!point) {
     setHtmlIfExists("currentBlock", "<p>No data point found for this location. Trail data may still be loading.</p>");
@@ -870,34 +838,24 @@ function getNearestNormals(point) {
   const direct = normalsByPointId.get(point.id);
   if (direct?.hi?.length) return direct;
 
-  if (!normalsByMile.length) return null;
-  const best = binaryNearest(normalsByMile, point.mile, e => e.mile);
+  const best = binaryNearest(normalsByRoute.get(point.route_id) || [], point.mile, e => e.mile);
   return best ? (normalsByPointId.get(best.id) || null) : null;
 }
 
 /**
  * Build the ordered sequence of points for a hike, one per day.
- * Prefers alt-passage points when the hiker has selected that alternate.
+ * Follows whichever alternates the hiker has selected.
  */
 function buildHikePoints({ directionId, startDate, milesPerDay, totalMiles, selectedAlts }) {
   const durationDays    = Math.ceil(totalMiles / milesPerDay);
   const hikePoints      = [];
   const isNobo          = directionId === "nobo";
-  const useAltFlagstaff = (selectedAlts?.flagstaff || "p32") === "p33";
-  const useAltPusch     = (selectedAlts?.pusch     || "p11") === "p11e";
+  const legs            = routeLegs(selectedAlts);
 
   for (let i = 0; i < durationDays; i++) {
-    const date    = addDays(startDate, i);
-    const cumMile = milesPerDay * i;
-
-    let spineMile;
-    if (isNobo) {
-      spineMile = Math.min(AZT_SPINE_MIN + cumMile, AZT_SPINE_MAX);
-    } else {
-      spineMile = Math.max(AZT_SPINE_MAX - cumMile, AZT_SPINE_MIN);
-    }
-
-    const point = getNearestPoint(spineMile, selectedAlts);
+    const date   = addDays(startDate, i);
+    const walked = Math.min(milesPerDay * i, totalMiles);
+    const point  = pointAlong(legs, isNobo ? walked : totalMiles - walked);
     if (point) hikePoints.push({ date, point });
   }
 
@@ -1059,7 +1017,9 @@ function runDurationCalculator() {
   if (mpd == null || mpd <= 0) { setDurStatus("Please enter miles per day."); return; }
   if (mpd < 5)  { setDurStatus("For this planner, hikes must average at least 5 miles per day."); return; }
 
-  const totalMiles   = calcTotalMiles(directionId, selectedAlts);
+  if (!aztMeta) { setDurStatus("Trail data is still loading. Please try again."); return; }
+
+  const totalMiles   = calcTotalMiles(selectedAlts);
   const durationDays = Math.ceil(totalMiles / mpd);
 
   if (durationDays > 365) {
@@ -1099,7 +1059,7 @@ function runBestStart() {
   if (!normalsByPointId.size) { setDurStatus("Historical weather data is still loading. Please try again."); return; }
   if (!allPoints.length) { setDurStatus("Trail data is still loading. Please try again."); return; }
 
-  const totalMiles   = calcTotalMiles(directionId, selectedAlts);
+  const totalMiles   = calcTotalMiles(selectedAlts);
   const durationDays = Math.ceil(totalMiles / mpd);
   if (durationDays > 365) { setDurStatus("For this planner, hikes cannot exceed one year. Please adjust Miles per Day."); return; }
 
@@ -1166,18 +1126,12 @@ async function main() {
   initMap();
   loadTrailOverlay();
 
-  // Load azt_meta.json (non-blocking — updates labels/options if loaded)
-  loadAztMeta()
-    .then(() => {
-      // Re-populate passages with canonical meta data
-      const regionSel = el("aztRegionSelect");
-      if (regionSel) populatePassagesForRegion(regionSel.value);
-      updatePassageInfo();
-    })
-    .catch(e => console.warn("[AZT] azt_meta not loaded:", e));
-
-  // Load points
+  // Load azt_meta.json first: points.json is rebuilt from it.
   try {
+    await loadAztMeta();
+    const regionSel = el("aztRegionSelect");
+    if (regionSel) populatePassagesForRegion(regionSel.value);
+    updatePassageInfo();
     await loadPoints();
 
     if (map) {

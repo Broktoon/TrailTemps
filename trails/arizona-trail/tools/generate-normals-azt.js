@@ -28,6 +28,13 @@
 import { writeFileSync, readFileSync, existsSync } from "fs";
 import { fileURLToPath } from "url";
 import path from "path";
+import { createRequire } from "module";
+
+// points.json is the slim form; ids and passages are rebuilt from the meta.
+const { hydratePoints } = createRequire(import.meta.url)("../../../js/hydrate-points.js");
+
+// A 5-mile mark this close to a record on the same route needs no fetch.
+const COVERED_MI = 3.5;
 
 /* ---------- paths ---------------------------------------------------------- */
 const __dir     = path.dirname(fileURLToPath(import.meta.url));
@@ -196,13 +203,15 @@ async function main() {
     console.error(`ERROR: ${PTS_PATH} not found. Run fetch-points-azt.js first.`);
     process.exit(1);
   }
-  const allPoints    = JSON.parse(readFileSync(PTS_PATH, "utf8"));
+  const allPoints    = hydratePoints(JSON.parse(readFileSync(PTS_PATH, "utf8")),
+    JSON.parse(readFileSync(path.join(DATA_DIR, "azt_meta.json"), "utf8")));
   const normPts      = selectNormalsPoints(allPoints);
   const range        = lastSevenYearsRange();
 
   /* --- load existing results and find missing points ---------------------- */
   const { meta: existingMeta, byId } = loadExisting();
-  const batch = normPts.filter(pt => !byId.has(pt.id));
+  const batch = normPts.filter(pt => ![...byId.values()].some(r =>
+    r.route_id === pt.route_id && Math.abs(r.mile - pt.mile) <= COVERED_MI));
 
   /* --- print plan --------------------------------------------------------- */
   console.log(`\nArizona Trail — Normals Generator`);
@@ -245,6 +254,7 @@ async function main() {
         lat:        pt.lat,
         lon:        pt.lon,
         mile:       pt.mile,
+        route_id:   pt.route_id,
         passage_id: pt.section_id,
         ...normals,
       };

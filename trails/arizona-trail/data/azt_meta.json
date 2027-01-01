@@ -1,105 +1,942 @@
 {
   "trail": {
-    "name": "Arizona Trail",
-    "spine_miles": 798.6,
-    "map_center": [33.5, -111.5],
-    "map_zoom": 6,
+    "name": "Arizona National Scenic Trail",
+    "spine_miles": 793.62,
+    "official_miles": 800,
+    "point_spacing_miles": 0.1,
     "termini": {
-      "south": "Coronado Natl. Memorial, AZ",
-      "north": "Stateline, AZ/UT"
+      "south": "Mexico border, AZ",
+      "north": "Utah border, AZ"
+    },
+    "source": "Arizona Trail Association, Arizona National Scenic Trail Polyline (FeatureServer layer 3)",
+    "built": "2026-12-31",
+    "schema": "canonical-7",
+    "map_center": [
+      33.5,
+      -111.5
+    ],
+    "map_zoom": 6
+  },
+  "regions": [
+    {
+      "id": "south",
+      "name": "Southern Arizona",
+      "state": "AZ",
+      "route_id": "main",
+      "mile_start": 0,
+      "mile_end": 210.03,
+      "miles": 210.03,
+      "sections": 13
+    },
+    {
+      "id": "central",
+      "name": "Central Arizona",
+      "state": "AZ",
+      "route_id": "main",
+      "mile_start": 210.03,
+      "mile_end": 480.91,
+      "miles": 270.88,
+      "sections": 13
+    },
+    {
+      "id": "north",
+      "name": "Northern Arizona",
+      "state": "AZ",
+      "route_id": "main",
+      "mile_start": 480.91,
+      "mile_end": 793.62,
+      "miles": 312.71,
+      "sections": 16
+    }
+  ],
+  "sections": [
+    {
+      "id": "p01",
+      "name": "Passage 1 — Huachuca Mountains",
+      "region_id": "south",
+      "route_id": "main",
+      "mile_start": 0,
+      "mile_end": 20.37,
+      "miles": 20.37,
+      "official_miles": 20.6
+    },
+    {
+      "id": "p02",
+      "name": "Passage 2 — Canelo Hills East",
+      "region_id": "south",
+      "route_id": "main",
+      "mile_start": 20.37,
+      "mile_end": 34.13,
+      "miles": 13.76,
+      "official_miles": 13.8
+    },
+    {
+      "id": "p03",
+      "name": "Passage 3 — Canelo Hills West",
+      "region_id": "south",
+      "route_id": "main",
+      "mile_start": 34.13,
+      "mile_end": 51.9,
+      "miles": 17.77,
+      "official_miles": 18.1
+    },
+    {
+      "id": "p04",
+      "name": "Passage 4 — Casa Blanca Canyons",
+      "region_id": "south",
+      "route_id": "main",
+      "mile_start": 51.9,
+      "mile_end": 72.4,
+      "miles": 20.51,
+      "official_miles": 20.9
+    },
+    {
+      "id": "p05",
+      "name": "Passage 5 — Santa Rita Mountains",
+      "region_id": "south",
+      "route_id": "main",
+      "mile_start": 72.4,
+      "mile_end": 89.07,
+      "miles": 16.66,
+      "official_miles": 13.8
+    },
+    {
+      "id": "p06",
+      "name": "Passage 6 — Las Colinas",
+      "region_id": "south",
+      "route_id": "main",
+      "mile_start": 89.07,
+      "mile_end": 102,
+      "miles": 12.93,
+      "official_miles": 13.1
+    },
+    {
+      "id": "p07",
+      "name": "Passage 7 — Las Cienegas",
+      "region_id": "south",
+      "route_id": "main",
+      "mile_start": 102,
+      "mile_end": 114.54,
+      "miles": 12.54,
+      "official_miles": 12.7
+    },
+    {
+      "id": "p08",
+      "name": "Passage 8 — Rincon Valley",
+      "region_id": "south",
+      "route_id": "main",
+      "mile_start": 114.54,
+      "mile_end": 128.23,
+      "miles": 13.69,
+      "official_miles": 13.9
+    },
+    {
+      "id": "p09",
+      "name": "Passage 9 — Rincon Mountains",
+      "region_id": "south",
+      "route_id": "main",
+      "mile_start": 128.23,
+      "mile_end": 152.67,
+      "miles": 24.45,
+      "official_miles": 24.3
+    },
+    {
+      "id": "p10",
+      "name": "Passage 10 — Redington Pass",
+      "region_id": "south",
+      "route_id": "main",
+      "mile_start": 152.67,
+      "mile_end": 165.57,
+      "miles": 12.9,
+      "official_miles": 13.2
+    },
+    {
+      "id": "p11",
+      "name": "Passage 11 — Santa Catalina Mountains",
+      "region_id": "south",
+      "route_id": "main",
+      "mile_start": 165.57,
+      "mile_end": 184.12,
+      "miles": 18.54,
+      "official_miles": 19
+    },
+    {
+      "id": "p12",
+      "name": "Passage 12 — Red Ridge",
+      "region_id": "south",
+      "route_id": "main",
+      "mile_start": 184.12,
+      "mile_end": 201.61,
+      "miles": 17.49,
+      "official_miles": 17.9
+    },
+    {
+      "id": "p13",
+      "name": "Passage 13 — Oracle",
+      "region_id": "south",
+      "route_id": "main",
+      "mile_start": 201.61,
+      "mile_end": 210.03,
+      "miles": 8.42,
+      "official_miles": 8.6
+    },
+    {
+      "id": "p14",
+      "name": "Passage 14 — Black Hills",
+      "region_id": "central",
+      "route_id": "main",
+      "mile_start": 210.03,
+      "mile_end": 237.61,
+      "miles": 27.58,
+      "official_miles": 27.6
+    },
+    {
+      "id": "p15",
+      "name": "Passage 15 — Tortilla Mountains",
+      "region_id": "central",
+      "route_id": "main",
+      "mile_start": 237.61,
+      "mile_end": 265.09,
+      "miles": 27.48,
+      "official_miles": 28.2
+    },
+    {
+      "id": "p16",
+      "name": "Passage 16 — Gila River Canyons",
+      "region_id": "central",
+      "route_id": "main",
+      "mile_start": 265.09,
+      "mile_end": 290.34,
+      "miles": 25.25,
+      "official_miles": 25.7
+    },
+    {
+      "id": "p17",
+      "name": "Passage 17 — Alamo Canyon",
+      "region_id": "central",
+      "route_id": "main",
+      "mile_start": 290.34,
+      "mile_end": 301.81,
+      "miles": 11.46,
+      "official_miles": 11.6
+    },
+    {
+      "id": "p18",
+      "name": "Passage 18 — Reavis Canyon",
+      "region_id": "central",
+      "route_id": "main",
+      "mile_start": 301.81,
+      "mile_end": 319.25,
+      "miles": 17.44,
+      "official_miles": 17.3
+    },
+    {
+      "id": "p19",
+      "name": "Passage 19 — Superstition Wilderness",
+      "region_id": "central",
+      "route_id": "main",
+      "mile_start": 319.25,
+      "mile_end": 347.87,
+      "miles": 28.62,
+      "official_miles": 28.8
+    },
+    {
+      "id": "p20",
+      "name": "Passage 20 — Four Peaks",
+      "region_id": "central",
+      "route_id": "main",
+      "mile_start": 347.87,
+      "mile_end": 366.44,
+      "miles": 18.57,
+      "official_miles": 18.6
+    },
+    {
+      "id": "p21",
+      "name": "Passage 21 — Pine Mountain",
+      "region_id": "central",
+      "route_id": "main",
+      "mile_start": 366.44,
+      "mile_end": 385.59,
+      "miles": 19.15,
+      "official_miles": 19.4
+    },
+    {
+      "id": "p22",
+      "name": "Passage 22 — Saddle Mountain",
+      "region_id": "central",
+      "route_id": "main",
+      "mile_start": 385.59,
+      "mile_end": 402.08,
+      "miles": 16.49,
+      "official_miles": 16.6
+    },
+    {
+      "id": "p23",
+      "name": "Passage 23 — Mazatzal Divide",
+      "region_id": "central",
+      "route_id": "main",
+      "mile_start": 402.08,
+      "mile_end": 426.35,
+      "miles": 24.27,
+      "official_miles": 24.1
+    },
+    {
+      "id": "p24",
+      "name": "Passage 24 — Red Hills",
+      "region_id": "central",
+      "route_id": "main",
+      "mile_start": 426.35,
+      "mile_end": 437.02,
+      "miles": 10.67,
+      "official_miles": 10.7
+    },
+    {
+      "id": "p25",
+      "name": "Passage 25 — Whiterock Mesa",
+      "region_id": "central",
+      "route_id": "main",
+      "mile_start": 437.02,
+      "mile_end": 457.51,
+      "miles": 20.49,
+      "official_miles": 20.7
+    },
+    {
+      "id": "p26",
+      "name": "Passage 26 — Highline",
+      "region_id": "central",
+      "route_id": "main",
+      "mile_start": 457.51,
+      "mile_end": 480.91,
+      "miles": 23.4,
+      "official_miles": 23.9
+    },
+    {
+      "id": "p27",
+      "name": "Passage 27 — Blue Ridge",
+      "region_id": "north",
+      "route_id": "main",
+      "mile_start": 480.91,
+      "mile_end": 496.19,
+      "miles": 15.28,
+      "official_miles": 15.4
+    },
+    {
+      "id": "p28",
+      "name": "Passage 28 — Happy Jack",
+      "region_id": "north",
+      "route_id": "main",
+      "mile_start": 496.19,
+      "mile_end": 525.38,
+      "miles": 29.19,
+      "official_miles": 29.5
+    },
+    {
+      "id": "p29",
+      "name": "Passage 29 — Mormon Lake",
+      "region_id": "north",
+      "route_id": "main",
+      "mile_start": 525.38,
+      "mile_end": 540.12,
+      "miles": 14.74,
+      "official_miles": 14.8
+    },
+    {
+      "id": "p30",
+      "name": "Passage 30 — Anderson Mesa",
+      "region_id": "north",
+      "route_id": "main",
+      "mile_start": 540.12,
+      "mile_end": 557.92,
+      "miles": 17.8,
+      "official_miles": 17.8
+    },
+    {
+      "id": "p31",
+      "name": "Passage 31 — Walnut Canyon",
+      "region_id": "north",
+      "route_id": "main",
+      "mile_start": 557.92,
+      "mile_end": 578.54,
+      "miles": 20.62,
+      "official_miles": 20.8
+    },
+    {
+      "id": "p32",
+      "name": "Passage 32 — Elden Mountain",
+      "region_id": "north",
+      "route_id": "main",
+      "mile_start": 578.54,
+      "mile_end": 593.19,
+      "miles": 14.64,
+      "official_miles": 14.8
+    },
+    {
+      "id": "p34",
+      "name": "Passage 34 — San Francisco Peaks",
+      "region_id": "north",
+      "route_id": "main",
+      "mile_start": 593.19,
+      "mile_end": 628.58,
+      "miles": 35.39,
+      "official_miles": 35.5
+    },
+    {
+      "id": "p35",
+      "name": "Passage 35 — Babbitt Ranch",
+      "region_id": "north",
+      "route_id": "main",
+      "mile_start": 628.58,
+      "mile_end": 655.93,
+      "miles": 27.35,
+      "official_miles": 27.6
+    },
+    {
+      "id": "p36",
+      "name": "Passage 36 — Coconino Rim",
+      "region_id": "north",
+      "route_id": "main",
+      "mile_start": 655.93,
+      "mile_end": 674.06,
+      "miles": 18.13,
+      "official_miles": 18.1
+    },
+    {
+      "id": "p37",
+      "name": "Passage 37 — Grand Canyon – South Rim",
+      "region_id": "north",
+      "route_id": "main",
+      "mile_start": 674.06,
+      "mile_end": 696.38,
+      "miles": 22.32,
+      "official_miles": 22.4
+    },
+    {
+      "id": "p38",
+      "name": "Passage 38 — Grand Canyon – Inner Gorge",
+      "region_id": "north",
+      "route_id": "main",
+      "mile_start": 696.38,
+      "mile_end": 716.92,
+      "miles": 20.54,
+      "official_miles": 21.4
+    },
+    {
+      "id": "p39",
+      "name": "Passage 39 — Grand Canyon – North Rim",
+      "region_id": "north",
+      "route_id": "main",
+      "mile_start": 716.92,
+      "mile_end": 728.91,
+      "miles": 11.98,
+      "official_miles": 12
+    },
+    {
+      "id": "p40",
+      "name": "Passage 40 — Kaibab Plateau South",
+      "region_id": "north",
+      "route_id": "main",
+      "mile_start": 728.91,
+      "mile_end": 749.49,
+      "miles": 20.58,
+      "official_miles": 20.7
+    },
+    {
+      "id": "p41",
+      "name": "Passage 41 — Kaibab Plateau Central",
+      "region_id": "north",
+      "route_id": "main",
+      "mile_start": 749.49,
+      "mile_end": 766.13,
+      "miles": 16.64,
+      "official_miles": 16.7
+    },
+    {
+      "id": "p42",
+      "name": "Passage 42 — Kaibab Plateau North",
+      "region_id": "north",
+      "route_id": "main",
+      "mile_start": 766.13,
+      "mile_end": 783.23,
+      "miles": 17.1,
+      "official_miles": 17.1
+    },
+    {
+      "id": "p43",
+      "name": "Passage 43 — Buckskin Mountain",
+      "region_id": "north",
+      "route_id": "main",
+      "mile_start": 783.23,
+      "mile_end": 793.62,
+      "miles": 10.39,
+      "official_miles": 10.5
+    }
+  ],
+  "routes": [
+    {
+      "id": "main",
+      "name": "Main route",
+      "kind": "spine",
+      "alt_of": null,
+      "junction_mile": null,
+      "junction_sec_mile": null,
+      "hikeable": true,
+      "miles": 793.62
+    },
+    {
+      "id": "p11e",
+      "name": "Passage 11e — Pusch Ridge Wilderness Bypass",
+      "kind": "alternate",
+      "alt_of": "main",
+      "junction_mile": 165.36,
+      "rejoin_mile": 184.12,
+      "junction_sec_mile": null,
+      "hikeable": true,
+      "miles": 17.7,
+      "official_miles": 18,
+      "region_from": "route",
+      "region_id": "south",
+      "section_id": "p11e",
+      "section_name": "Passage 11e — Pusch Ridge Wilderness Bypass",
+      "sec_mile_from": "route"
+    },
+    {
+      "id": "p33",
+      "name": "Passage 33 — Flagstaff",
+      "kind": "alternate",
+      "alt_of": "main",
+      "junction_mile": 565.5,
+      "rejoin_mile": 596.17,
+      "junction_sec_mile": null,
+      "hikeable": true,
+      "miles": 14.87,
+      "official_miles": 15.4,
+      "region_from": "route",
+      "region_id": "north",
+      "section_id": "p33",
+      "section_name": "Passage 33 — Flagstaff",
+      "sec_mile_from": "route"
+    }
+  ],
+  "hydrate": {
+    "id": {
+      "prefix": "azt",
+      "token_by": "route",
+      "from": "mile",
+      "scale": 100,
+      "width": 5
+    },
+    "sec_mile_from": "section",
+    "sec_mile_decimals": 2,
+    "region_from": "section",
+    "boundary": "next",
+    "emit": {
+      "route_kind": true,
+      "alt_of": true,
+      "junction_mile": true,
+      "junction_sec_mile": false
     }
   },
-
-  "regions": [
-    { "id": "south",   "name": "Southern Arizona", "passage_start": 1,  "passage_end": 13 },
-    { "id": "central", "name": "Central Arizona",  "passage_start": 14, "passage_end": 26 },
-    { "id": "north",   "name": "Northern Arizona", "passage_start": 27, "passage_end": 43 }
-  ],
-
+  "notes": {
+    "schema": "points.json carries lat, lon, mile, route_id, trail_elev and state. Everything else is rebuilt at load by js/hydrate-points.js.",
+    "mile_axis": "Measured along the official line, not stretched to the published ~800. The two alternates carry their own miles from 0 and are not in the total."
+  },
   "passages": [
-    { "region":"south",    "id":"p01",  "num":1,    "name":"Passage 1 \u2014 Huachuca Mountains",               "mile_start":   0.0, "mile_end":  20.3 },
-    { "region":"south",    "id":"p02",  "num":2,    "name":"Passage 2 \u2014 Canelo Hills East",                 "mile_start":  20.3, "mile_end":  34.1 },
-    { "region":"south",    "id":"p03",  "num":3,    "name":"Passage 3 \u2014 Canelo Hills West",                 "mile_start":  34.1, "mile_end":  52.2 },
-    { "region":"south",    "id":"p04",  "num":4,    "name":"Passage 4 \u2014 Casa Blanca Canyons",               "mile_start":  52.2, "mile_end":  73.1 },
-    { "region":"south",    "id":"p05",  "num":5,    "name":"Passage 5 \u2014 Santa Rita Mountains",              "mile_start":  73.1, "mile_end":  86.9 },
-    { "region":"south",    "id":"p06",  "num":6,    "name":"Passage 6 \u2014 Las Colinas",                       "mile_start":  86.9, "mile_end": 100.0 },
-    { "region":"south",    "id":"p07",  "num":7,    "name":"Passage 7 \u2014 Las Cienegas",                      "mile_start": 100.0, "mile_end": 112.6 },
-    { "region":"south",    "id":"p08",  "num":8,    "name":"Passage 8 \u2014 Rincon Valley",                     "mile_start": 112.6, "mile_end": 126.5 },
-    { "region":"south",    "id":"p09",  "num":9,    "name":"Passage 9 \u2014 Rincon Mountains",                  "mile_start": 126.5, "mile_end": 150.8 },
-    { "region":"south",    "id":"p10",  "num":10,   "name":"Passage 10 \u2014 Redington Pass",                   "mile_start": 150.8, "mile_end": 164.0 },
-    { "region":"south",    "id":"p11",  "num":11,   "name":"Passage 11 \u2014 Santa Catalina Mountains",         "mile_start": 164.0, "mile_end": 183.0, "alt_group":"pusch", "alt_variant":"main" },
-    { "region":"south",    "id":"p11e", "num":"11e","name":"Passage 11e \u2014 Pusch Ridge Bypass",              "mile_start": 164.0, "mile_end": 185.6, "alt_group":"pusch", "alt_variant":"alt"  },
-    { "region":"south",    "id":"p12",  "num":12,   "name":"Passage 12 \u2014 Red Ridge",                        "mile_start": 183.0, "mile_end": 200.8 },
-    { "region":"south",    "id":"p13",  "num":13,   "name":"Passage 13 \u2014 Oracle",                           "mile_start": 200.8, "mile_end": 209.4 },
-
-    { "region":"central",  "id":"p14",  "num":14,   "name":"Passage 14 \u2014 Black Hills",                      "mile_start": 209.4, "mile_end": 237.0 },
-    { "region":"central",  "id":"p15",  "num":15,   "name":"Passage 15 \u2014 Tortilla Mountains",               "mile_start": 237.0, "mile_end": 265.2 },
-    { "region":"central",  "id":"p16",  "num":16,   "name":"Passage 16 \u2014 Gila River Canyons",               "mile_start": 265.2, "mile_end": 290.9 },
-    { "region":"central",  "id":"p17",  "num":17,   "name":"Passage 17 \u2014 Alamo Canyon",                     "mile_start": 290.9, "mile_end": 302.5 },
-    { "region":"central",  "id":"p18",  "num":18,   "name":"Passage 18 \u2014 Reavis Canyon",                    "mile_start": 302.5, "mile_end": 320.3 },
-    { "region":"central",  "id":"p19",  "num":19,   "name":"Passage 19 \u2014 Superstition Wilderness",          "mile_start": 320.3, "mile_end": 349.1 },
-    { "region":"central",  "id":"p20",  "num":20,   "name":"Passage 20 \u2014 Four Peaks",                       "mile_start": 349.1, "mile_end": 367.7 },
-    { "region":"central",  "id":"p21",  "num":21,   "name":"Passage 21 \u2014 Pine Mountain",                    "mile_start": 367.7, "mile_end": 387.1 },
-    { "region":"central",  "id":"p22",  "num":22,   "name":"Passage 22 \u2014 Saddle Mountain",                  "mile_start": 387.1, "mile_end": 403.7 },
-    { "region":"central",  "id":"p23",  "num":23,   "name":"Passage 23 \u2014 Mazatzal Divide",                  "mile_start": 403.7, "mile_end": 427.8 },
-    { "region":"central",  "id":"p24",  "num":24,   "name":"Passage 24 \u2014 Red Hills",                        "mile_start": 427.8, "mile_end": 438.5 },
-    { "region":"central",  "id":"p25",  "num":25,   "name":"Passage 25 \u2014 Whiterock Mesa",                   "mile_start": 438.5, "mile_end": 459.2 },
-    { "region":"central",  "id":"p26",  "num":26,   "name":"Passage 26 \u2014 Highline",                         "mile_start": 459.2, "mile_end": 483.1 },
-
-    { "region":"north", "id":"p27",  "num":27,   "name":"Passage 27 \u2014 Blue Ridge",                       "mile_start": 483.1, "mile_end": 498.5 },
-    { "region":"north", "id":"p28",  "num":28,   "name":"Passage 28 \u2014 Happy Jack",                       "mile_start": 498.5, "mile_end": 528.0 },
-    { "region":"north", "id":"p29",  "num":29,   "name":"Passage 29 \u2014 Mormon Lake",                      "mile_start": 528.0, "mile_end": 542.8 },
-    { "region":"north", "id":"p30",  "num":30,   "name":"Passage 30 \u2014 Anderson Mesa",                    "mile_start": 542.8, "mile_end": 560.6 },
-    { "region":"north", "id":"p31",  "num":31,   "name":"Passage 31 \u2014 Walnut Canyon",                    "mile_start": 560.6, "mile_end": 581.4 },
-    { "region":"north", "id":"p32",  "num":32,   "name":"Passage 32 \u2014 Elden Mountain",                   "mile_start": 581.4, "mile_end": 596.3, "alt_group":"flagstaff", "alt_variant":"main" },
-    { "region":"north", "id":"p33",  "num":33,   "name":"Passage 33 \u2014 Flagstaff Urban Route",            "mile_start": 568.3, "mile_end": 596.3, "alt_group":"flagstaff", "alt_variant":"alt"  },
-    { "region":"north", "id":"p34",  "num":34,   "name":"Passage 34 \u2014 San Francisco Peaks",              "mile_start": 596.3, "mile_end": 631.8 },
-
-    { "region":"north",  "id":"p35",  "num":35,   "name":"Passage 35 \u2014 Babbitt Ranch",                    "mile_start": 631.8, "mile_end": 659.4 },
-    { "region":"north",  "id":"p36",  "num":36,   "name":"Passage 36 \u2014 Coconino Rim",                     "mile_start": 659.4, "mile_end": 677.6 },
-    { "region":"north",  "id":"p37",  "num":37,   "name":"Passage 37 \u2014 Grand Canyon \u2013 South Rim",    "mile_start": 677.6, "mile_end": 700.0 },
-    { "region":"north",  "id":"p38",  "num":38,   "name":"Passage 38 \u2014 Grand Canyon \u2013 Inner Gorge",  "mile_start": 700.0, "mile_end": 721.4 },
-    { "region":"north",  "id":"p39",  "num":39,   "name":"Passage 39 \u2014 Grand Canyon \u2013 North Rim",    "mile_start": 721.4, "mile_end": 733.4 },
-    { "region":"north",  "id":"p40",  "num":40,   "name":"Passage 40 \u2014 Kaibab Plateau South",             "mile_start": 733.4, "mile_end": 754.1 },
-    { "region":"north",  "id":"p41",  "num":41,   "name":"Passage 41 \u2014 Kaibab Plateau Central",           "mile_start": 754.1, "mile_end": 770.9 },
-    { "region":"north",  "id":"p42",  "num":42,   "name":"Passage 42 \u2014 Kaibab Plateau North",             "mile_start": 770.9, "mile_end": 788.0 },
-    { "region":"north",  "id":"p43",  "num":43,   "name":"Passage 43 \u2014 Buckskin Mountain",                "mile_start": 788.0, "mile_end": 798.6 }
+    {
+      "region": "south",
+      "id": "p01",
+      "num": 1,
+      "name": "Passage 1 — Huachuca Mountains",
+      "mile_start": 0,
+      "mile_end": 20.37
+    },
+    {
+      "region": "south",
+      "id": "p02",
+      "num": 2,
+      "name": "Passage 2 — Canelo Hills East",
+      "mile_start": 20.37,
+      "mile_end": 34.13
+    },
+    {
+      "region": "south",
+      "id": "p03",
+      "num": 3,
+      "name": "Passage 3 — Canelo Hills West",
+      "mile_start": 34.13,
+      "mile_end": 51.9
+    },
+    {
+      "region": "south",
+      "id": "p04",
+      "num": 4,
+      "name": "Passage 4 — Casa Blanca Canyons",
+      "mile_start": 51.9,
+      "mile_end": 72.4
+    },
+    {
+      "region": "south",
+      "id": "p05",
+      "num": 5,
+      "name": "Passage 5 — Santa Rita Mountains",
+      "mile_start": 72.4,
+      "mile_end": 89.07
+    },
+    {
+      "region": "south",
+      "id": "p06",
+      "num": 6,
+      "name": "Passage 6 — Las Colinas",
+      "mile_start": 89.07,
+      "mile_end": 102
+    },
+    {
+      "region": "south",
+      "id": "p07",
+      "num": 7,
+      "name": "Passage 7 — Las Cienegas",
+      "mile_start": 102,
+      "mile_end": 114.54
+    },
+    {
+      "region": "south",
+      "id": "p08",
+      "num": 8,
+      "name": "Passage 8 — Rincon Valley",
+      "mile_start": 114.54,
+      "mile_end": 128.23
+    },
+    {
+      "region": "south",
+      "id": "p09",
+      "num": 9,
+      "name": "Passage 9 — Rincon Mountains",
+      "mile_start": 128.23,
+      "mile_end": 152.67
+    },
+    {
+      "region": "south",
+      "id": "p10",
+      "num": 10,
+      "name": "Passage 10 — Redington Pass",
+      "mile_start": 152.67,
+      "mile_end": 165.57
+    },
+    {
+      "region": "south",
+      "id": "p11",
+      "num": 11,
+      "name": "Passage 11 — Santa Catalina Mountains",
+      "mile_start": 165.57,
+      "mile_end": 184.12,
+      "alt_group": "pusch",
+      "alt_variant": "main"
+    },
+    {
+      "region": "south",
+      "id": "p11e",
+      "num": "11e",
+      "name": "Passage 11e — Pusch Ridge Wilderness Bypass",
+      "mile_start": 0,
+      "mile_end": 17.7,
+      "alt_group": "pusch",
+      "alt_variant": "alt"
+    },
+    {
+      "region": "south",
+      "id": "p12",
+      "num": 12,
+      "name": "Passage 12 — Red Ridge",
+      "mile_start": 184.12,
+      "mile_end": 201.61
+    },
+    {
+      "region": "south",
+      "id": "p13",
+      "num": 13,
+      "name": "Passage 13 — Oracle",
+      "mile_start": 201.61,
+      "mile_end": 210.03
+    },
+    {
+      "region": "central",
+      "id": "p14",
+      "num": 14,
+      "name": "Passage 14 — Black Hills",
+      "mile_start": 210.03,
+      "mile_end": 237.61
+    },
+    {
+      "region": "central",
+      "id": "p15",
+      "num": 15,
+      "name": "Passage 15 — Tortilla Mountains",
+      "mile_start": 237.61,
+      "mile_end": 265.09
+    },
+    {
+      "region": "central",
+      "id": "p16",
+      "num": 16,
+      "name": "Passage 16 — Gila River Canyons",
+      "mile_start": 265.09,
+      "mile_end": 290.34
+    },
+    {
+      "region": "central",
+      "id": "p17",
+      "num": 17,
+      "name": "Passage 17 — Alamo Canyon",
+      "mile_start": 290.34,
+      "mile_end": 301.81
+    },
+    {
+      "region": "central",
+      "id": "p18",
+      "num": 18,
+      "name": "Passage 18 — Reavis Canyon",
+      "mile_start": 301.81,
+      "mile_end": 319.25
+    },
+    {
+      "region": "central",
+      "id": "p19",
+      "num": 19,
+      "name": "Passage 19 — Superstition Wilderness",
+      "mile_start": 319.25,
+      "mile_end": 347.87
+    },
+    {
+      "region": "central",
+      "id": "p20",
+      "num": 20,
+      "name": "Passage 20 — Four Peaks",
+      "mile_start": 347.87,
+      "mile_end": 366.44
+    },
+    {
+      "region": "central",
+      "id": "p21",
+      "num": 21,
+      "name": "Passage 21 — Pine Mountain",
+      "mile_start": 366.44,
+      "mile_end": 385.59
+    },
+    {
+      "region": "central",
+      "id": "p22",
+      "num": 22,
+      "name": "Passage 22 — Saddle Mountain",
+      "mile_start": 385.59,
+      "mile_end": 402.08
+    },
+    {
+      "region": "central",
+      "id": "p23",
+      "num": 23,
+      "name": "Passage 23 — Mazatzal Divide",
+      "mile_start": 402.08,
+      "mile_end": 426.35
+    },
+    {
+      "region": "central",
+      "id": "p24",
+      "num": 24,
+      "name": "Passage 24 — Red Hills",
+      "mile_start": 426.35,
+      "mile_end": 437.02
+    },
+    {
+      "region": "central",
+      "id": "p25",
+      "num": 25,
+      "name": "Passage 25 — Whiterock Mesa",
+      "mile_start": 437.02,
+      "mile_end": 457.51
+    },
+    {
+      "region": "central",
+      "id": "p26",
+      "num": 26,
+      "name": "Passage 26 — Highline",
+      "mile_start": 457.51,
+      "mile_end": 480.91
+    },
+    {
+      "region": "north",
+      "id": "p27",
+      "num": 27,
+      "name": "Passage 27 — Blue Ridge",
+      "mile_start": 480.91,
+      "mile_end": 496.19
+    },
+    {
+      "region": "north",
+      "id": "p28",
+      "num": 28,
+      "name": "Passage 28 — Happy Jack",
+      "mile_start": 496.19,
+      "mile_end": 525.38
+    },
+    {
+      "region": "north",
+      "id": "p29",
+      "num": 29,
+      "name": "Passage 29 — Mormon Lake",
+      "mile_start": 525.38,
+      "mile_end": 540.12
+    },
+    {
+      "region": "north",
+      "id": "p30",
+      "num": 30,
+      "name": "Passage 30 — Anderson Mesa",
+      "mile_start": 540.12,
+      "mile_end": 557.92
+    },
+    {
+      "region": "north",
+      "id": "p31",
+      "num": 31,
+      "name": "Passage 31 — Walnut Canyon",
+      "mile_start": 557.92,
+      "mile_end": 578.54
+    },
+    {
+      "region": "north",
+      "id": "p32",
+      "num": 32,
+      "name": "Passage 32 — Elden Mountain",
+      "mile_start": 578.54,
+      "mile_end": 593.19,
+      "alt_group": "flagstaff",
+      "alt_variant": "main"
+    },
+    {
+      "region": "north",
+      "id": "p33",
+      "num": 33,
+      "name": "Passage 33 — Flagstaff",
+      "mile_start": 0,
+      "mile_end": 14.87,
+      "alt_group": "flagstaff",
+      "alt_variant": "alt"
+    },
+    {
+      "region": "north",
+      "id": "p34",
+      "num": 34,
+      "name": "Passage 34 — San Francisco Peaks",
+      "mile_start": 593.19,
+      "mile_end": 628.58
+    },
+    {
+      "region": "north",
+      "id": "p35",
+      "num": 35,
+      "name": "Passage 35 — Babbitt Ranch",
+      "mile_start": 628.58,
+      "mile_end": 655.93
+    },
+    {
+      "region": "north",
+      "id": "p36",
+      "num": 36,
+      "name": "Passage 36 — Coconino Rim",
+      "mile_start": 655.93,
+      "mile_end": 674.06
+    },
+    {
+      "region": "north",
+      "id": "p37",
+      "num": 37,
+      "name": "Passage 37 — Grand Canyon – South Rim",
+      "mile_start": 674.06,
+      "mile_end": 696.38
+    },
+    {
+      "region": "north",
+      "id": "p38",
+      "num": 38,
+      "name": "Passage 38 — Grand Canyon – Inner Gorge",
+      "mile_start": 696.38,
+      "mile_end": 716.92
+    },
+    {
+      "region": "north",
+      "id": "p39",
+      "num": 39,
+      "name": "Passage 39 — Grand Canyon – North Rim",
+      "mile_start": 716.92,
+      "mile_end": 728.91
+    },
+    {
+      "region": "north",
+      "id": "p40",
+      "num": 40,
+      "name": "Passage 40 — Kaibab Plateau South",
+      "mile_start": 728.91,
+      "mile_end": 749.49
+    },
+    {
+      "region": "north",
+      "id": "p41",
+      "num": 41,
+      "name": "Passage 41 — Kaibab Plateau Central",
+      "mile_start": 749.49,
+      "mile_end": 766.13
+    },
+    {
+      "region": "north",
+      "id": "p42",
+      "num": 42,
+      "name": "Passage 42 — Kaibab Plateau North",
+      "mile_start": 766.13,
+      "mile_end": 783.23
+    },
+    {
+      "region": "north",
+      "id": "p43",
+      "num": 43,
+      "name": "Passage 43 — Buckskin Mountain",
+      "mile_start": 783.23,
+      "mile_end": 793.62
+    }
   ],
-
   "alt_groups": [
     {
       "id": "flagstaff",
       "label": "Flagstaff Route",
-      "branch_mile": 568.3,
-      "rejoin_mile": 596.3,
       "main_passage": "p32",
-      "alt_passage":  "p33",
-      "delta_miles":  -12.6,
-      "note": "Main route (P32) continues through Walnut Canyon and Elden Mountain wilderness. Alternate (P33) branches mid-P31 at Fisher Point through Flagstaff city for resupply, saving approximately 12.6 miles."
+      "alt_passage": "p33",
+      "branch_mile": 565.5,
+      "rejoin_mile": 596.17,
+      "main_miles": 30.67,
+      "alt_miles": 14.87,
+      "delta_miles": -15.8
     },
     {
       "id": "pusch",
       "label": "Pusch Ridge",
-      "branch_mile": 164.0,
-      "rejoin_mile": 183.0,
       "main_passage": "p11",
-      "alt_passage":  "p11e",
-      "delta_miles":  -1.4,
-      "note": "Main route (P11) traverses Pusch Ridge Wilderness. Bypass (P11e) avoids the wilderness closure area and is 1.4 miles shorter."
+      "alt_passage": "p11e",
+      "branch_mile": 165.36,
+      "rejoin_mile": 184.12,
+      "main_miles": 18.76,
+      "alt_miles": 17.7,
+      "delta_miles": -1.06
     }
   ],
-
   "direction_options": [
     {
       "id": "nobo",
-      "label": "Northbound \u2014 Coronado Memorial/Mexico \u2192 Utah Border",
-      "total_miles": 882.5,
+      "label": "Northbound — Coronado Memorial/Mexico → Utah Border",
+      "total_miles": 793.62,
       "is_nobo": true
     },
     {
       "id": "sobo",
-      "label": "Southbound \u2014 Utah Border \u2192 Coronado Memorial/Mexico",
-      "total_miles": 882.5,
+      "label": "Southbound — Utah Border → Coronado Memorial/Mexico",
+      "total_miles": 793.62,
       "is_nobo": false
     }
   ]

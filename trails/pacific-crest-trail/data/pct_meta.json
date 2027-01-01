@@ -23,7 +23,7 @@
       "states": [
         "CA"
       ],
-      "route_id": "main-spine"
+      "route_id": "main"
     },
     {
       "id": "southern-sierra",
@@ -33,7 +33,7 @@
       "states": [
         "CA"
       ],
-      "route_id": "main-spine"
+      "route_id": "main"
     },
     {
       "id": "northern-sierra",
@@ -43,7 +43,7 @@
       "states": [
         "CA"
       ],
-      "route_id": "main-spine"
+      "route_id": "main"
     },
     {
       "id": "norcal-soor",
@@ -54,7 +54,7 @@
         "CA",
         "OR"
       ],
-      "route_id": "main-spine"
+      "route_id": "main"
     },
     {
       "id": "central-cascades",
@@ -65,7 +65,7 @@
         "OR",
         "WA"
       ],
-      "route_id": "main-spine"
+      "route_id": "main"
     },
     {
       "id": "north-cascades",
@@ -75,7 +75,7 @@
       "states": [
         "WA"
       ],
-      "route_id": "main-spine"
+      "route_id": "main"
     }
   ],
   "sections": [
@@ -88,7 +88,7 @@
         "CA"
       ],
       "region": "socal",
-      "route_id": "main-spine",
+      "route_id": "main",
       "region_id": "socal"
     },
     {
@@ -100,7 +100,7 @@
         "CA"
       ],
       "region": "socal",
-      "route_id": "main-spine",
+      "route_id": "main",
       "region_id": "socal"
     },
     {
@@ -112,7 +112,7 @@
         "CA"
       ],
       "region": "socal",
-      "route_id": "main-spine",
+      "route_id": "main",
       "region_id": "socal"
     },
     {
@@ -124,7 +124,7 @@
         "CA"
       ],
       "region": "socal",
-      "route_id": "main-spine",
+      "route_id": "main",
       "region_id": "socal"
     },
     {
@@ -136,7 +136,7 @@
         "CA"
       ],
       "region": "socal",
-      "route_id": "main-spine",
+      "route_id": "main",
       "region_id": "socal"
     },
     {
@@ -148,7 +148,7 @@
         "CA"
       ],
       "region": "southern-sierra",
-      "route_id": "main-spine",
+      "route_id": "main",
       "region_id": "southern-sierra"
     },
     {
@@ -160,7 +160,7 @@
         "CA"
       ],
       "region": "southern-sierra",
-      "route_id": "main-spine",
+      "route_id": "main",
       "region_id": "southern-sierra"
     },
     {
@@ -172,7 +172,7 @@
         "CA"
       ],
       "region": "southern-sierra",
-      "route_id": "main-spine",
+      "route_id": "main",
       "region_id": "southern-sierra"
     },
     {
@@ -184,7 +184,7 @@
         "CA"
       ],
       "region": "southern-sierra",
-      "route_id": "main-spine",
+      "route_id": "main",
       "region_id": "southern-sierra"
     },
     {
@@ -196,7 +196,7 @@
         "CA"
       ],
       "region": "northern-sierra",
-      "route_id": "main-spine",
+      "route_id": "main",
       "region_id": "northern-sierra"
     },
     {
@@ -208,7 +208,7 @@
         "CA"
       ],
       "region": "northern-sierra",
-      "route_id": "main-spine",
+      "route_id": "main",
       "region_id": "northern-sierra"
     },
     {
@@ -220,7 +220,7 @@
         "CA"
       ],
       "region": "northern-sierra",
-      "route_id": "main-spine",
+      "route_id": "main",
       "region_id": "northern-sierra"
     },
     {
@@ -232,7 +232,7 @@
         "CA"
       ],
       "region": "northern-sierra",
-      "route_id": "main-spine",
+      "route_id": "main",
       "region_id": "northern-sierra"
     },
     {
@@ -244,7 +244,7 @@
         "CA"
       ],
       "region": "northern-sierra",
-      "route_id": "main-spine",
+      "route_id": "main",
       "region_id": "northern-sierra"
     },
     {
@@ -256,7 +256,7 @@
         "CA"
       ],
       "region": "norcal-soor",
-      "route_id": "main-spine",
+      "route_id": "main",
       "region_id": "norcal-soor"
     },
     {
@@ -268,7 +268,7 @@
         "CA"
       ],
       "region": "norcal-soor",
-      "route_id": "main-spine",
+      "route_id": "main",
       "region_id": "norcal-soor"
     },
     {
@@ -280,7 +280,7 @@
         "CA"
       ],
       "region": "norcal-soor",
-      "route_id": "main-spine",
+      "route_id": "main",
       "region_id": "norcal-soor"
     },
     {
@@ -293,7 +293,7 @@
         "OR"
       ],
       "region": "norcal-soor",
-      "route_id": "main-spine",
+      "route_id": "main",
       "region_id": "norcal-soor"
     },
     {
@@ -305,7 +305,7 @@
         "OR"
       ],
       "region": "norcal-soor",
-      "route_id": "main-spine",
+      "route_id": "main",
       "region_id": "norcal-soor"
     },
     {
@@ -317,7 +317,7 @@
         "OR"
       ],
       "region": "norcal-soor",
-      "route_id": "main-spine",
+      "route_id": "main",
       "region_id": "norcal-soor"
     },
     {
@@ -329,7 +329,7 @@
         "OR"
       ],
       "region": "norcal-soor",
-      "route_id": "main-spine",
+      "route_id": "main",
       "region_id": "norcal-soor"
     },
     {
@@ -341,7 +341,7 @@
         "OR"
       ],
       "region": "central-cascades",
-      "route_id": "main-spine",
+      "route_id": "main",
       "region_id": "central-cascades"
     },
     {
@@ -353,7 +353,7 @@
         "OR"
       ],
       "region": "central-cascades",
-      "route_id": "main-spine",
+      "route_id": "main",
       "region_id": "central-cascades"
     },
     {
@@ -365,7 +365,7 @@
         "OR"
       ],
       "region": "central-cascades",
-      "route_id": "main-spine",
+      "route_id": "main",
       "region_id": "central-cascades"
     },
     {
@@ -377,7 +377,7 @@
         "WA"
       ],
       "region": "central-cascades",
-      "route_id": "main-spine",
+      "route_id": "main",
       "region_id": "central-cascades"
     },
     {
@@ -389,7 +389,7 @@
         "WA"
       ],
       "region": "north-cascades",
-      "route_id": "main-spine",
+      "route_id": "main",
       "region_id": "north-cascades"
     },
     {
@@ -401,7 +401,7 @@
         "WA"
       ],
       "region": "north-cascades",
-      "route_id": "main-spine",
+      "route_id": "main",
       "region_id": "north-cascades"
     },
     {
@@ -413,7 +413,7 @@
         "WA"
       ],
       "region": "north-cascades",
-      "route_id": "main-spine",
+      "route_id": "main",
       "region_id": "north-cascades"
     },
     {
@@ -425,7 +425,7 @@
         "WA"
       ],
       "region": "north-cascades",
-      "route_id": "main-spine",
+      "route_id": "main",
       "region_id": "north-cascades"
     }
   ],
@@ -445,7 +445,7 @@
   ],
   "routes": [
     {
-      "id": "main-spine",
+      "id": "main",
       "name": null,
       "kind": "spine",
       "alt_of": null,
@@ -461,10 +461,7 @@
       "token_by": "route",
       "from": "mile",
       "scale": 1000,
-      "width": 7,
-      "tokens": {
-        "main-spine": "main"
-      }
+      "width": 7
     },
     "sec_mile_from": "section",
     "sec_mile_decimals": 2,

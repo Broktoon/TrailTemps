@@ -75,9 +75,7 @@ node trails/appalachian-trail/tools/generate-normals-at.js
 node trails/new-england-trail/tools/generate-normals-net.js
 node trails/natchez-trace-trail/tools/build-points-ntt.js
 node trails/natchez-trace-trail/tools/generate-normals-ntt.js
-node trails/arizona-trail/tools/fetch-geojson-azt.js
-node trails/arizona-trail/tools/fetch-points-azt.js
-node trails/arizona-trail/tools/import-alt-gpx.js
+node trails/arizona-trail/tools/port-azt-rebuild.cjs <built files>
 node trails/arizona-trail/tools/generate-normals-azt.js
 node trails/pacific-crest-trail/tools/build-geojson-pct.js
 node trails/pacific-crest-trail/tools/build-points-pct.js
@@ -176,8 +174,9 @@ trails/
       azt_meta.json
       historical_weather.json       ← normals at ~5-mile intervals (178 points target)
     tools/
-      fetch-geojson-azt.js          ← Fetches ArcGIS Layer 3, writes trail.geojson
-      fetch-points-azt.js           ← Fetches ArcGIS polyline, interpolates at 0.5mi, writes points.json
+      port-azt-rebuild.cjs          ← Brings in the built files and re-keys the weather
+      fetch-geojson-azt.js          ← Retired; refuses to run
+      fetch-points-azt.js           ← Retired; refuses to run
   pacific-crest-trail/
     index.html
     js/app.js
@@ -408,7 +407,7 @@ Two cautions when that pass happens, both learned the hard way:
 - **Shared CSS:** `.control-row`, `.ft-select-col`, `.btn-primary`, `.feels-hotter`, `.feels-cooler`, `.alt-group-block`, `.alt-options`, `.alt-delta`, `.contact-line`, `.disclaimer-line`, `.copyright-line` are defined in `css/styles.css`. Do not redeclare them inline. Trail-specific ID rules (e.g. `#atMileInput`, `#nttSectionInfo`) stay inline in the trail's `index.html`.
 - **Page-bottom structure (all trail pages):** The bottom of every trail `index.html` follows this fixed order after `</main>`:
   1. `<p class="contact-line">` — feedback/support email (`Hiker@TrailTemps.com`), links to `mailto:`
-  2. `<div class="donation-block">` — Buy Me a Coffee text + button
+  2. `<div class="donation-block">` — Buy Me a Coffee text + button. **Not published:** the code is still on every trail page, but `.donation-block { display: none; }` in `css/styles.css` hides it on all of them
   3. `<p class="copyright-line">` — "Copyright 2026 by TrailTemps. All rights reserved." (left-justified, small, muted)
   There is **no** `<footer class="site-footer">` on trail pages — it was removed when the disclaimer was relocated.
 - **Disclaimer placement (all trail pages):** `<p class="disclaimer-line">Informational only. Always verify conditions and heed local advisories.</p>` appears **twice** on each trail page — immediately before each `<hr class="card-sep" />` separator (once after the Duration Calculator results area, once after the Weather Planner results grid). It does **not** appear in a footer.
@@ -769,12 +768,13 @@ The NTT is **not a continuous trail**. It consists of five separate hiking secti
 ## Arizona Trail (AZT) — Live
 
 - **Status:** Fully live as of April 2026.
-- **Point ID format:** `azt-main-mi{5digits}` (main spine, tenths-mile precision); `azt-p11e-mi{4digits}` / `azt-p33-mi{4digits}` (alt passages, passage_mile-relative)
-- **Data files:** `points.json`, `azt_meta.json`, `trail.geojson`, `historical_weather.json`
-- **Normals source:** Open-Meteo ERA5-Land archive (2018–2024)
-- **Points resolution:** 0.5-mile intervals (1,766 main spine + 36 P11e + 31 P33 alt points)
-- **Trail geometry source:** USFS ArcGIS FeatureServer (Layer 3, fetched via `fetch-geojson-azt.js`); alt passage GPX from ATA website
-- **Weather resolution:** 5-mile intervals for normals (178 target points on main spine)
+- **Rebuilt 2026-12-31.** The old main route (882.5mi) ran through both alternates *and* the passages they replace, joined by straight lines, and counted Passage 26 about twice. It is now **793.62mi**, measured along ATA's official line.
+- **Point ID format:** `azt-main-mi{5digits}`, `azt-p11e-mi{5digits}`, `azt-p33-mi{5digits}` (hundredths of a mile, on that route's own miles)
+- **Data files:** `points.json` (slim; rebuilt at load by `hydrate-points.js`), `azt_meta.json`, `trail.geojson`, `historical_weather.json`
+- **Normals source:** Open-Meteo ERA5-Land archive
+- **Points resolution:** 0.1 mile, plus every passage boundary and junction
+- **Source:** ATA's ArcGIS polyline (layer 3), alternates included, built by SectionsHiked's `scripts/build-azt-data.js` and brought in by `tools/port-azt-rebuild.cjs`
+- **Weather resolution:** 183 records, no point more than 2.4mi from one. The rebuild **re-keyed them by coordinate and fetched nothing**
 - **Passage selector:** Region (Southern/Central/Northern) → Passage → Passage Mile
 - **Trail color:** same `#e06060` as FT, NET, NTT
 
@@ -788,20 +788,23 @@ The NTT is **not a continuous trail**. It consists of five separate hiking secti
 
 ### AZT Alternate Groups — LOCKED
 
-**Pusch Ridge (`pusch`):** branch 164.0, rejoin 183.0; P11 Santa Catalinas main (19.0 mi) vs. P11e bypass alt (17.6 mi, −1.4 mi). Both shown in passage selector. P11e points sourced from ATA GPX.
+Each alternate is its own route, with its own miles from 0. Branch and rejoin are main-route miles, measured where the lines meet (within 1ft).
 
-**Flagstaff (`flagstaff`):** branches **mid-P31** at Fisher Point (spine mile ~568.3), rejoin 596.3 (P34 start). P32 Elden Mountain main (28.1 mi through split) vs. P33 Flagstaff Urban alt (15.4 mi, −12.6 mi). P33 controlled via radio fieldset only (not in passage selector). P33 points sourced from ATA GPX.
+| group | branch | rejoin | main | alternate | |
+|---|---|---|---|---|---|
+| `pusch` (P11e) | 165.36 | 184.12 | 18.76 | 17.70 | 1.1 shorter |
+| `flagstaff` (P33) | 565.50 | 596.17 | 30.67 | 14.87 | 15.8 shorter |
 
-**Critical:** The Flagstaff branch is inside P31 at Fisher Point — NOT at the P31/P32 boundary. P33 shares no USFS geometry (city streets); its `passage_mile` is 0-based from Fisher Point. Do not change these values without re-measuring from ATA GPX geometry.
+P33 leaves midway through P31 and rejoins midway into P34, so it replaces parts of three passages. It is chosen by radio button only, not in the passage selector.
 
 ### AZT Direction Options (2)
 
 | id | Label | Base miles |
 |----|-------|-----------|
-| `nobo` | Northbound — Coronado Memorial/Mexico → Utah Border | 882.5 |
-| `sobo` | Southbound — Utah Border → Coronado Memorial/Mexico | 882.5 |
+| `nobo` | Northbound — Coronado Memorial/Mexico → Utah Border | 793.62 |
+| `sobo` | Southbound — Utah Border → Coronado Memorial/Mexico | 793.62 |
 
-Total miles computed at runtime: `calcTotalMiles(directionId, selectedAlts)` applies `delta_miles` from each alt_group (`−1.4` for P11e, `−12.6` for P33).
+`routeLegs(selectedAlts)` lists the stretches walked; the total and each day's position both come from it.
 
 ### AZT Elevation Correction
 
@@ -827,40 +830,22 @@ Applied to apparent temperatures using `trail_elev` (feet, from ArcGIS Z coords)
 }
 ```
 
-### AZT `points.json` Schema
-
-Main spine points:
-```json
-{ "id": "azt-main-mi00500", "mile": 50.0, "lat": ..., "lon": ...,
-  "passage_id": "p10", "trail_elev": 4822 }
-```
-
-Alt passage points (P11e, P33):
-```json
-{ "id": "azt-p11e-mi0050", "passage_id": "p11e", "passage_mile": 5.0,
-  "lat": ..., "lon": ..., "trail_elev": 7214 }
-```
-
-Alt points use `passage_mile` (0-based within the passage), not spine `mile`. `getNearestPoint()` converts spine mile to local passage mile before lookup.
-
 ### AZT `historical_weather.json`
 
-Same 7-array schema as other trails (`hi`, `lo`, `hi_app`, `lo_app`, `rh_hi`, `rh_lo`, `ws`). Normals points are on the **main spine only** at 5-mile intervals; alt passage points fall back to nearest main-spine normal (acceptable — elevations are similar enough for P11e; P33 through Flagstaff is the weakest approximation).
+Same 7-array schema as other trails (`hi`, `lo`, `hi_app`, `lo_app`, `rh_hi`, `rh_lo`, `ws`). Each record carries `route_id`; a point with none of its own uses the nearest by mile **on the same route**.
 
 ### AZT Tools
 
 Located in `trails/arizona-trail/tools/`:
 
-- **`fetch-geojson-azt.js`** — Fetches USFS ArcGIS Layer 3, sorts features by passage number (using `passageNumericKey()` so "11e" → 11.5), writes `trail.geojson`. Re-run if USFS source changes.
-- **`fetch-points-azt.js`** — Fetches USFS polyline (main spine only, no P11e/P33), interpolates at 0.5-mile intervals with Z elevation preserved, assigns `passage_id` from meta mile ranges. Re-run if geometry changes.
-- **`import-alt-gpx.js`** — Fetches ATA GPX track files for P11e and P33 (URLs hardcoded), interpolates at 0.5-mile intervals, appends points to `points.json`. Safe to re-run (skips existing IDs). GPX elevation is in meters and converted with × 3.28084.
-- **`generate-normals-azt.js`** — Auto-resumes: reads existing `historical_weather.json`, fetches only missing normals points, 15-second rate limit, saves after every point. Run with `--dry-run` to preview. Full run ~44 min (178 points).
+- **`port-azt-rebuild.cjs`** — Copies in the built files, adds this app's tables to the meta, re-keys the weather, and rewrites the fallback passage list in `index.html`.
+- **`generate-normals-azt.js`** — Fetches normals only where a route has none within 3.5 miles. `--dry-run` previews.
+- `fetch-geojson-azt.js`, `fetch-points-azt.js` and `import-alt-gpx.js` belong to the old build and refuse to run.
 
 ### AZT Notes on Map Data
 
-- **P33 (Flagstaff Urban Route) is absent from the trail map.** City streets and parks are not in the USFS layer. Hikers on P33 should use the ATA Farout/Guthook app for navigation.
-- **The Flagstaff branch point (Fisher Point, ~mile 568.3) is approximate**, derived by matching ATA GPS coordinates to nearest main-route geometry vertex.
-- **P11e geometry** sourced from ATA GPX (`pass-11e.gpx`), not USFS ArcGIS.
+- Both alternates are in ATA's layer and are drawn on the map.
+- **Known issue: the elevation correction never fires on this trail.** `grid_elev` is in the weather file but is never put on the points (the PCT does it). The code's sign for the high also disagrees with the PCT's and with the section above, so settle that before turning it on.
 
 ---
 

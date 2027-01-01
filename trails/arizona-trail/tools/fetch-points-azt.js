@@ -1,4 +1,8 @@
 #!/usr/bin/env node
+// SUPERSEDED (2026-12-31) by port-azt-rebuild.cjs. This belongs to the old build
+// and would overwrite the current data, so it refuses to run. For reference only.
+console.error('fetch-points-azt.js is superseded by port-azt-rebuild.cjs; see its header.');
+process.exit(1);
 /* =============================================================================
    fetch-points-azt.js
    Fetches the AZT polyline from ArcGIS, interpolates at 0.5-mile intervals,
