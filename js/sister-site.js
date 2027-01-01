@@ -51,7 +51,7 @@
     const text = el("p", "sister-banner-text");
     text.appendChild(el("strong", "", "Hiked part of the " + trailName(slug) + "?"));
     text.appendChild(document.createTextNode(
-      " Log it on SectionsHiked, our new sister site. Because every section counts."));
+      " Log in on SectionsHiked.com, our new sister site. Because every section counts!"));
     bar.appendChild(text);
     bar.appendChild(button("Start tracking"));
 
