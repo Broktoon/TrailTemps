@@ -610,7 +610,7 @@ hr.card-sep {
 .donation-block { display: none; }
 
 /* -------------------------------------------------------
-   Giving-season appeal (js/giving.js)
+   Giving-season appeal (js/giving.js), kept for next Thanksgiving; no page loads it now
    Trail pages: .giving-banner above the header.
    Hub page: .giving-card above .landing-footer.
 ------------------------------------------------------- */
@@ -699,3 +699,71 @@ hr.card-sep {
 .giving-chip:hover { background: #e8f2e7; }
 .giving-chip-trail { font-weight: 700; font-size: 0.92rem; }
 .giving-chip-org { font-size: 0.8rem; color: #444; }
+
+/* -------------------------------------------------------
+   Sister site, SectionsHiked (js/sister-site.js)
+   Trail pages: .sister-banner above the header.
+   Hub page: .sister-card above the trail grid.
+------------------------------------------------------- */
+.sister-banner {
+  position: relative;
+  margin: -20px -20px 16px;
+  padding: 8px 60px 8px 20px;
+  background: #eaf4ea;
+  border-bottom: 1px solid #cfe0cf;
+  color: #1f3d1f;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.sister-banner-logo { flex: 0 0 auto; width: 60px; height: 53px; }
+.sister-banner-text { margin: 0; flex: 1 1 auto; font-size: 0.95rem; line-height: 1.4; }
+.sister-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 6px;
+  background: #2e7a2e;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.sister-btn:hover { background: #235823; }
+.sister-banner-close {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: #1f3d1f;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+.sister-card {
+  margin: 0 0 24px;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  border: 1px solid #cfe0cf;
+  border-radius: 14px;
+  background: #f4f9f3;
+  box-shadow: 0 4px 14px rgba(46,122,46,0.10);
+}
+.sister-card-logo { flex: 0 0 auto; width: 150px; height: 132px; }
+.sister-card-title { margin: 0 0 6px; font-size: 1.2rem; color: #1f5a1f; }
+.sister-card-text { margin: 0 0 12px; color: #333; font-size: 0.98rem; line-height: 1.45; }
+@media (max-width: 600px) {
+  .sister-banner { flex-wrap: wrap; gap: 8px 12px; }
+  .sister-banner-text { flex: 1 1 0; font-size: 0.88rem; }
+  .sister-banner .sister-btn { margin-left: 72px; }
+  .sister-banner-close { top: 4px; right: 4px; transform: none; }
+  .sister-card { flex-direction: column; text-align: center; padding: 18px; gap: 12px; }
+}
