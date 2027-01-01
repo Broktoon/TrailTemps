@@ -1,7 +1,7 @@
 /* sister-site.js — invites visitors to SectionsHiked, our sister site.
  *
  * Trail pages (body[data-trail]): a slim, dismissible banner above the header.
- * Hub page (no data-trail): a card above the trail grid.
+ * Hub page (no data-trail): a card below the trail grid.
  *
  * Dismissing the banner hides it on every trail page, for good, in that browser.
  * Replaces the giving-season appeal (js/giving.js), which is kept for the next
@@ -86,7 +86,7 @@
     body.appendChild(button("Visit SectionsHiked"));
     card.appendChild(body);
 
-    grid.parentNode.insertBefore(card, grid);
+    grid.parentNode.insertBefore(card, grid.nextSibling);
   }
 
   function init() {

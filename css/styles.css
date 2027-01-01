@@ -703,7 +703,7 @@ hr.card-sep {
 /* -------------------------------------------------------
    Sister site, SectionsHiked (js/sister-site.js)
    Trail pages: .sister-banner above the header.
-   Hub page: .sister-card above the trail grid.
+   Hub page: .sister-card below the trail grid.
 ------------------------------------------------------- */
 .sister-banner {
   position: relative;
@@ -747,7 +747,7 @@ hr.card-sep {
   cursor: pointer;
 }
 .sister-card {
-  margin: 0 0 24px;
+  margin: 24px 0 0;
   padding: 18px 22px;
   display: flex;
   align-items: center;
